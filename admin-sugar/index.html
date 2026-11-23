@@ -660,7 +660,7 @@ function prodInfo(p) {
   if (!listo(p)) t.push(`<span class="warn" style="background:#FDECEC;color:#B42318;border-color:#F5C2C0;font-weight:600">No se publica: falta ${!p.categoria ? "categoría" : "precio"}</span>`);
   if (p.precio != null && p.precio !== "") t.push( `<span class="pr">${esc(p.precioTexto || money(p.precio))}</span>`);
   t.push(`<span>Stock: ${typeof p.stock === "number" ? p.stock : "a pedido"}</span>`);
-  if (p.fotos?.length) t.push(`<span>${p.fotos.length + 1} fotos</span>`);
+  if (p.fotos?.length || p.fotosSrc?.length) t.push(`<span>${(p.fotos?.length || 0) + (p.fotosSrc?.length || 0) + 1} fotos</span>`);
   if (p.opciones?.length) t.push(`<span>Set · ${p.opciones.length} opciones a ${money(p.precio)} c/u</span>`);
   if (p.configurable) t.push(`<span>Personalizable${p.estilo ? " · " + esc(S.data.estilos.find(e => e.id === p.estilo)?.nombre || p.estilo) : ""}</span>`);
   if (p.matchy) t.push(`<span>💞 Matchy (collar + llavero)</span>`);
@@ -1054,7 +1054,7 @@ const prodImg = p => p?.fotoId ? blob(p.fotoId) : (p?.fotoSrc || (p?.configurabl
 const itemImg = it => it?.fotoId ? blob(it.fotoId) : (it?.fotoSrc || "");
 const CHARM_CAT = "Charms";
 let shopFoto = 0, shopFotoOf = null;
-const gallery = p => [prodImg(p), ...(p?.fotos || []).map(blob)].filter(Boolean);
+const gallery = p => [prodImg(p), ...(p?.fotosSrc || []), ...(p?.fotos || []).map(blob)].filter(Boolean);
 let shopCat = null, shopProd = null, cart = [], shopBrand = "club", view = "hero";
 function openHome() { const hp = $("#hp"); hp.hidden = false; document.body.style.overflow = "hidden"; renderHero(); }
 function closeHome() { $("#hp").hidden = true; document.body.style.overflow = ""; }
