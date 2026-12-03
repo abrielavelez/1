@@ -53,6 +53,19 @@ svg text{font-family:Karla,sans-serif;paint-order:stroke;stroke:var(--floor);str
 .fix{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .fix li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .fix strong{display:block}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0 22px}
+.facts div{font-size:15px;color:var(--soft)}
+.facts b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:26px;color:var(--ink);line-height:1.1}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.room{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.room img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.room div{padding:14px 16px 16px}
+.room h3{font:700 19px Karla,sans-serif;margin:0 0 4px}
+.room .in{color:var(--soft);font-size:15px;margin-bottom:8px}
+.room ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
+.room li::marker{color:var(--terra)}
+.room .buy{margin-top:10px;font-size:15px;border-top:1px solid var(--line);padding-top:8px}
+.room .buy b{color:var(--terra)}
 .mood{background:var(--eucl)}
 .sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:14px;margin-top:16px}
 .sw div{border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
@@ -113,6 +126,21 @@ svg text{font-family:Karla,sans-serif;paint-order:stroke;stroke:var(--floor);str
  </div>
 </section>
 
+<section class="band">
+ <div class="wrap">
+  <h2>La casa completa, cuarto por cuarto</h2>
+  <p>Con el video ya se ve cómo está repartida la casa. Esto es lo que va en cada espacio, en estilo rústico y sin hacer obra.</p>
+  <div class="facts">
+   <div><b>180 m²</b>construidos, en una sola planta</div>
+   <div><b>600 m²</b>de terreno con área verde cercada</div>
+   <div><b>2 + 1</b>dormitorios con baño completo, más un estudio</div>
+   <div><b>Sí</b>se aceptan mascotas; hay parrilla (BBQ) y parqueadero</div>
+  </div>
+  <div class="rooms" id="rooms"></div>
+  <p class="cap">Fotos sacadas del video del anuncio.</p>
+ </div>
+</section>
+
 <section class="band mood">
  <div class="wrap">
   <h2>Paleta y materiales</h2>
@@ -132,7 +160,7 @@ svg text{font-family:Karla,sans-serif;paint-order:stroke;stroke:var(--floor);str
 <section class="band next">
  <div class="wrap">
   <h2>Siguiente paso</h2>
-  <p>Mándame la lista de tus muebles con medidas (largo × ancho) y ajusto el plano con tus piezas reales. Después hacemos lo mismo con el dormitorio, el comedor y el patio.</p>
+  <p>Mándame la lista de tus muebles con medidas (largo × ancho) y ajusto el plano con tus piezas reales. Después hago el plano del estudio y del dormitorio principal.</p>
  </div>
 </section>
 
@@ -190,7 +218,7 @@ function draw(){
  const lab=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${fs}" fill="${soft}">${t}</text>`;
  g+=lab(X(6.95),Y(0)-10,W<520?'Ventanales al patio':'Ventanales al patio interior');
  g+=lab(X(1.6),Y(0)-10,W<520?'Estudio':'Ventana al estudio');
- g+=lab(X(8.55),Y(6)+22,'Entrada')+lab(X(1.05),Y(6)+22,'Cocina');
+ g+=lab(X(.15),Y(1.35)+4,'Pasillo','start')+lab(X(8.55),Y(6)+22,'Entrada')+lab(X(1.05),Y(6)+22,'Cocina');
  const items=OPT[cur].items;
  items.forEach((it,i)=>{
   const[kd,x,y,w,h]=it,c=it[7]?terra:wood;
@@ -229,6 +257,17 @@ const mq=matchMedia('(prefers-color-scheme: dark)');mq.addEventListener('change'
 const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 let saved='A';try{saved=localStorage.getItem('sala-opt')||'A'}catch(e){}
 set(saved==='B'?'B':'A');
+
+
+const RM=[
+ ['v-cocina.jpg','Cocina','Ventanal grande hacia el bosque, muebles de madera oscura y repisas abiertas.',['Usa las repisas abiertas para frascos de vidrio, tablas de picar y vajilla de barro.','Pon el refrigerador junto a la puerta y deja libre el mesón bajo la ventana.','Hierbas (romero, menta, albahaca) en macetas de barro en el borde de la ventana.'],'Alfombra de pasillo tipo kilim, frascos de vidrio, tablas de madera, cortina corta de lino o ninguna (la vista es lo mejor).'],
+ ['v-estar.jpg','Zona junto al estudio','Espacio de paso con puertas de vidrio al jardín interior y el biombo de madera.',['Aquí cabe el comedor o un rincón de café mirando al patio.','Deja libre el paso hacia las puertas del jardín.','Si el biombo se queda, úsalo; ya es rústico.'],'Mesa redonda pequeña de madera con 2 sillas, o una banca con cojines.'],
+ ['v-estudio.jpg','Estudio','Cuarto luminoso con dos ventanas altas y angostas, y piso de cerámica.',['El escritorio va de lado a la ventana, no de espaldas, para evitar reflejos en la pantalla.','Un librero de madera en la pared larga.','Tu rincón de lectura o una butaca para llamadas.'],'Escritorio de madera, silla cómoda, alfombra de lana o yute, lámpara de escritorio y un tablero de corcho o un pizarrón.'],
+ ['v-dormitorio.jpg','Dormitorios','Alfombra café, ventana grande con persianas y tres ventanitas cuadradas. Cada uno tiene baño propio.',['La cama va contra la pared sin ventana, mirando hacia el bosque.','Veladores a los dos lados y una cómoda frente a la cama.','El segundo dormitorio puede ser de visitas o tu taller.'],'Alfombra de yute bajo la cama, cabecera de madera o ratán, cortinas de lino blackout, 2 lámparas de mesa y una manta tejida a los pies.'],
+ ['v-bano.jpg','Baños','Cerámica tipo piedra, tragaluz y ducha con banca de obra.',['Usa la banca de la ducha para canastas con toallas.','Un helecho o un pothos aguantan la humedad del baño.','Cambia la tapa del inodoro por una blanca o de madera.'],'Cortina de algodón, tapete de algodón, canastas, toallero de madera, dispensadores de cerámica y espejo con marco de madera para el medio baño.'],
+ ['v-patio.jpg','Jardín interior','Muro de piedra, pasto sintético y parte cubierta con pérgola.',['Pon el sillón de mimbre y la mesita bajo la parte techada.','Las macetas van agrupadas por alturas contra el muro blanco.','Guirnalda de luces cálidas entre las vigas de la pérgola.'],'Guirnalda de luces solar, cojines para exterior, macetas de barro y una alfombra de exterior.'],
+ ['v-jardin.jpg','Jardín y parrilla','Área verde con cerca, junto al bosque de eucaliptos, con BBQ de piedra.',['Arma una zona de comida junto a la parrilla.','Revisa la cerca antes de soltar al perro: hay postes inclinados.','Pon faroles en el camino hacia la parrilla.'],'Mesa y bancas de madera, faroles solares, hamaca y una caja para la leña.']];
+document.getElementById('rooms').innerHTML=RM.map(r=>`<article class="room"><img src="${r[0]}" alt="${r[1]}" loading="lazy"><div><h3>${r[1]}</h3><p class="in">${r[2]}</p><ul>${r[3].map(x=>`<li>${x}</li>`).join('')}</ul><p class="buy"><b>Para comprar:</b> ${r[4]}</p></div></article>`).join('');
 
 const SW=[
  ['linear-gradient(90deg,#5b3b24,#7a5638 40%,#5b3b24 41%,#6e4c31)','Madera nogal','Mesa, mueble de TV, banca'],
