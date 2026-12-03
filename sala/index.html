@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi sala rústica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, cálido y práctico: una casa que se va armando
+   IDEA el plano de un carpintero o decorador: planta vista desde arriba con las piezas numeradas
+   PICTURE plano grande de la sala con dos acomodos que se cambian con un botón
+   COLOUR verde eucalipto (el bosque), ocre (la fachada amarilla), madera nogal, acento terracota
+   TYPE Young Serif para títulos + Karla para el texto
+   LAYOUT banda verde con título y plano a todo el ancho; leyenda al lado en laptop, debajo en teléfono */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141a16);--ink:light-dark(#1f2620,#eef0ea);--soft:light-dark(#5c665e,#a9b3aa);--euc:light-dark(#2f4a3e,#1d2f27);--eucl:light-dark(#dfe8e1,#25362e);--ocre:#d9a93a;--terra:#b9532e;--wood:light-dark(#7a5638,#a87b54);--line:light-dark(#d8d4cc,#34403a);--panel:light-dark(#f6f4ef,#1b231e);--floor:light-dark(#efe9de,#222b25)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+p{margin:0 0 12px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--euc);color:#f4f1e8}
+.top p{color:#d4dccf;max-width:62ch}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:600 16px Karla,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid #f4f1e8;background:transparent;color:#f4f1e8;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ocre);border-color:var(--ocre);color:#1f2620}
+.tabs button:focus-visible{outline:3px solid var(--ocre);outline-offset:3px}
+.plan{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+.board{background:var(--floor);border-radius:14px;padding:8px;color:var(--ink)}
+.fig{position:relative;min-height:300px;aspect-ratio:10/7}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Karla,sans-serif;paint-order:stroke;stroke:var(--floor);stroke-width:4px}
+.legend{background:#f4f1e8;color:#1f2620;border-radius:14px;padding:18px 20px}
+.legend h3{font:700 18px Karla,sans-serif;margin:0 0 4px}
+.legend .why{color:#4c564e;margin-bottom:10px}
+.legend ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.legend small{font-size:13px}
+.legend li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start}
+.legend b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--wood);color:#fff;font-size:13px}
+.legend li.c b{background:var(--terra)}
+.legend small{display:block;color:#5c665e;font-size:14px}
+.note{font-size:14px;color:#c9d2c8;margin-top:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.photo{border-radius:14px;width:100%;height:auto;display:block}
+.cap{font-size:14px;color:var(--soft);margin-top:6px}
+.fix{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.fix li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fix strong{display:block}
+.mood{background:var(--eucl)}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:14px;margin-top:16px}
+.sw div{border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.sw i{display:block;height:96px}
+.sw span{display:block;padding:8px 12px 10px;font-weight:600}
+.sw small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.count{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:16px}
+.count strong{font-family:"Young Serif",serif;font-size:clamp(36px,5vw,52px);font-weight:400;color:var(--terra);line-height:1}
+.group h3{font:700 18px Karla,sans-serif;margin:0 0 8px}
+.item{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.item input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--euc)}
+.item small{display:block;color:var(--soft);font-size:14px}
+.item:has(input:checked) span{text-decoration:line-through;opacity:.55}
+.reset{font:600 15px Karla,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.next{background:var(--euc);color:#f4f1e8}
+.next ul{margin:8px 0 0;padding-left:20px}
+@media(max-width:900px){.plan{grid-template-columns:minmax(0,1fr)}.fig{min-height:300px}}
+@media(max-width:700px){.two,.list{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:10/8}}
+</style>
+</head>
+<body>
+<section class="band top">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h1>Tu sala rústica: dos formas de acomodarla</h1>
+    <p>Plano visto desde arriba. Cambia de opción para comparar. Los números de color café son muebles; los de color terracota son lo que da el estilo rústico (textiles, luz y plantas).</p>
+   </div>
+   <div class="tabs" role="group" aria-label="Opción de acomodo">
+    <button id="tA" aria-pressed="true">A · Mirando al patio</button>
+    <button id="tB" aria-pressed="false">B · Rincón de TV y lectura</button>
+   </div>
+  </div>
+  <div class="plan">
+   <div class="board"><div class="fig" id="fig"><svg id="svg" role="img" aria-label="Plano de la sala con muebles numerados"></svg></div></div>
+   <aside class="legend" id="legend"></aside>
+  </div>
+  <p class="note">Es un esquema aproximado hecho con las fotos, no con medidas reales. Mide la sala y tus muebles antes de comprar.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <img class="photo" src="sala-hoy.jpg" alt="La sala hoy: sofás de cuero negro, mesa de vidrio y ventanales con marco de madera hacia el patio de piedra">
+   <p class="cap">La sala hoy, con los muebles del dueño (salen todos).</p>
+  </div>
+  <div>
+   <h2>Lo que cambia sin hacer obra</h2>
+   <ul class="fix">
+    <li><strong>Paredes con estuco dorado</strong>Pregunta al dueño si te deja pintar en blanco cálido. Si no, cubre la pared grande con un cuadro o espejo de marco de madera y una repisa con plantas.</li>
+    <li><strong>Lámparas antiguas</strong>Pon pantallas de ratán o mimbre y luz cálida de 2700K. Guarda las lámparas originales para devolverlas.</li>
+    <li><strong>Ventanales hacia el patio</strong>Son lo mejor de la sala. Usa cortinas de lino crudo en barra de hierro, abiertas casi siempre.</li>
+    <li><strong>Piso frío de porcelanato</strong>Una alfombra grande de yute, con otra de lana encima si quieres más calor.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band mood">
+ <div class="wrap">
+  <h2>Paleta y materiales</h2>
+  <p>Toma lo que ya tiene la casa (madera de las puertas, piedra del patio, verde del bosque) y repítelo en lo que compres.</p>
+  <div class="sw" id="sw"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="count"><strong id="left">0</strong><span id="leftTxt">cosas por comprar para la sala</span><button class="reset" id="reset">Desmarcar todo</button></div>
+  <p>Marca lo que <b>ya tienes</b>. Lo que quede sin marcar es tu lista de compras. Se guarda en este navegador.</p>
+  <div class="list" id="list"></div>
+ </div>
+</section>
+
+<section class="band next">
+ <div class="wrap">
+  <h2>Siguiente paso</h2>
+  <p>Mándame la lista de tus muebles con medidas (largo × ancho) y ajusto el plano con tus piezas reales. Después hacemos lo mismo con el dormitorio, el comedor y el patio.</p>
+ </div>
+</section>
+
+<script>
+{
+const OPT={
+ A:{t:'Opción A · Mirando al patio',w:'El sofá grande mira a los ventanales y al patio de piedra. La TV queda a un lado y la sala se usa más para conversar. Es la que más aprovecha la luz y la vista.',items:[
+  ['rug',5.2,1.5,3.1,2.5,'Alfombra de yute','2,4 × 3 m, que entren las patas delanteras',1],
+  ['sofa',5.3,4.15,2.4,.9,'Sofá grande','De espaldas a la entrada, mirando al patio'],
+  ['sofa',4.15,1.6,.9,1.9,'Sofá pequeño o loveseat','Junto a la columna, mirando a la TV'],
+  ['table',6.15,2.4,1.1,.7,'Mesa de centro de madera','Madera maciza o tronco, unos 110 × 70 cm'],
+  ['console',9.45,1.5,.5,1.9,'Mueble de TV','Madera, mínimo 150 cm'],
+  ['chair',8.2,.45,.85,.85,'Butaca de lectura','Junto al ventanal, con buena luz natural'],
+  ['lamp',9.45,.6,.4,.4,'Lámpara de pie','Pantalla de lino, luz cálida',1],
+  ['plant',4.3,.5,.6,.6,'Planta grande','Monstera o ficus, en maceta de barro',1],
+  ['side',7.85,4.2,.45,.45,'Mesa auxiliar','Un tronco o banquito de madera'],
+  ['bench',6.5,5.45,1.3,.4,'Banca de entrada','Con canastas abajo y perchero encima'],
+  ['dining',.95,2.7,1.0,1.7,'Mesa de comedor','Con 4 a 6 sillas'],
+  ['console',.08,3.0,.45,1.5,'Aparador','Para vajilla, mantas o licores'],
+  ['pend',1.45,3.55,.9,.9,'Lámpara colgante de ratán','Sobre la mesa del comedor',1]]},
+ B:{t:'Opción B · Rincón de TV y lectura',w:'El sofá grande queda contra la columna, mirando a la TV. Junto al ventanal se arma un rincón de lectura. Es más acogedora para ver películas en las noches frías.',items:[
+  ['rug',5.15,1.35,3.2,2.6,'Alfombra de yute','2,5 × 3,2 m, debajo de todo el conjunto',1],
+  ['sofa',4.1,1.25,.95,2.5,'Sofá grande','Contra la columna, mirando a la TV'],
+  ['sofa',5.9,4.15,1.9,.9,'Sofá pequeño o loveseat','Cierra el conjunto, de cara al patio'],
+  ['table',6.05,2.25,1.1,.75,'Mesa de centro de madera','Baúl de madera: también guarda mantas'],
+  ['console',9.45,1.4,.5,2.0,'Mueble de TV','Madera, mínimo 150 cm'],
+  ['chair',5.0,.3,.85,.85,'Butaca de lectura','Rincón junto al ventanal'],
+  ['lamp',4.4,.35,.4,.4,'Lámpara de pie','Al lado de la butaca',1],
+  ['side',5.95,.45,.45,.45,'Mesa auxiliar','Para el té y el libro'],
+  ['plant',9.35,4.6,.65,.65,'Planta grande','Esquina junto a la entrada',1],
+  ['basket',8.3,4.3,.55,.55,'Canasta de mimbre','Mantas y cojines',1],
+  ['bench',6.5,5.45,1.3,.4,'Banca de entrada','Con canastas abajo y perchero encima'],
+  ['dining',.95,2.7,1.0,1.7,'Mesa de comedor','Con 4 a 6 sillas'],
+  ['console',.08,3.0,.45,1.5,'Aparador','Para vajilla, mantas o licores'],
+  ['pend',1.45,3.55,.9,.9,'Lámpara colgante de ratán','Sobre la mesa del comedor',1]]}
+};
+const RW=10,RH=6;
+let cur='A';
+const svg=document.getElementById('svg'),fig=document.getElementById('fig');
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function draw(){
+ const W=fig.clientWidth,H=fig.clientHeight,mT=34,mB=34,mL=18,mR=18;
+ const k=Math.min((W-mL-mR)/RW,(H-mT-mB)/RH),ox=(W-RW*k)/2,oy=mT+((H-mT-mB)-RH*k)/2;
+ const X=v=>ox+v*k,Y=v=>oy+v*k,S=v=>v*k;
+ const wood=css('--wood'),ink=css('--ink'),soft=css('--soft'),terra='#b9532e';
+ let g=`<defs><pattern id="jute" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#d8c39a"/><line x1="0" y1="0" x2="0" y2="6" stroke="#bfa676" stroke-width="2"/></pattern></defs>`;
+ g+=`<rect x="${X(0)}" y="${Y(0)}" width="${S(RW)}" height="${S(RH)}" fill="none" stroke="${ink}" stroke-width="5"/>`;
+ // aberturas: ventanales, ventana al estudio, pasillo, entrada, cocina
+ const gap=(x1,y1,x2,y2,c,w)=>`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${c}" stroke-width="${w}"/>`;
+ g+=gap(4.5,0,9.4,0,'#8fc0d8',7)+gap(.6,0,2.6,0,'#c8dbe4',7);
+ g+=gap(0,.8,0,1.8,css('--floor'),8)+gap(8.0,6,9.1,6,css('--floor'),8)+gap(.5,6,1.6,6,css('--floor'),8);
+ g+=`<path d="M${X(9.1)} ${Y(6)} A${S(1.1)} ${S(1.1)} 0 0 0 ${X(8.0)} ${Y(4.9)} L${X(8.0)} ${Y(6)}" fill="none" stroke="${soft}" stroke-width="1.5"/>`;
+ g+=`<rect x="${X(3.2)}" y="${Y(2.6)}" width="${S(.4)}" height="${S(.4)}" fill="${ink}"/>`;
+ const fs=Math.max(13,Math.min(15,k*.16));
+ const lab=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${fs}" fill="${soft}">${t}</text>`;
+ g+=lab(X(6.95),Y(0)-10,W<520?'Ventanales al patio':'Ventanales al patio interior');
+ g+=lab(X(1.6),Y(0)-10,W<520?'Estudio':'Ventana al estudio');
+ g+=lab(X(8.55),Y(6)+22,'Entrada')+lab(X(1.05),Y(6)+22,'Cocina');
+ const items=OPT[cur].items;
+ items.forEach((it,i)=>{
+  const[kd,x,y,w,h]=it,c=it[7]?terra:wood;
+  if(kd==='rug')g+=`<rect x="${X(x)}" y="${Y(y)}" width="${S(w)}" height="${S(h)}" rx="4" fill="url(#jute)" opacity=".75"/>`;
+ });
+ items.forEach((it,i)=>{
+  const[kd,x,y,w,h]=it;
+  const R=(x,y,w,h,f,r=6,o='')=>`<rect x="${X(x)}" y="${Y(y)}" width="${S(w)}" height="${S(h)}" rx="${r}" fill="${f}" ${o}/>`;
+  if(kd==='sofa'){g+=R(x,y,w,h,'#8a6a4f',8)+R(x+(w>h?.12:.12),y+(w>h?.12:.12),w-.24,h-.24,'#b39579',5);}
+  else if(kd==='chair'){g+=R(x,y,w,h,'#8a6a4f',10)+R(x+.12,y+.12,w-.24,h-.24,'#c9ab86',8);}
+  else if(kd==='table'||kd==='side'||kd==='console'){g+=R(x,y,w,h,'#6d4b31',kd==='side'?S(w)/2:4)+R(x+.05,y+.05,w-.1,h-.1,'#93683f',3);}
+  else if(kd==='bench'||kd==='basket'){g+=R(x,y,w,h,'#a7834f',4);}
+  else if(kd==='dining'){g+=R(x,y,w,h,'#6d4b31',5)+R(x+.05,y+.05,w-.1,h-.1,'#93683f',4);for(let j=0;j<3;j++){g+=R(x-.42,y+.15+j*.5,.34,.34,'#a7834f',4)+R(x+w+.08,y+.15+j*.5,.34,.34,'#a7834f',4);}}
+  else if(kd==='plant'){const cx=X(x+w/2),cy=Y(y+h/2);for(let j=0;j<7;j++){const a=j/7*6.283;g+=`<ellipse cx="${cx+Math.cos(a)*S(w)*.22}" cy="${cy+Math.sin(a)*S(w)*.22}" rx="${S(w)*.22}" ry="${S(w)*.12}" transform="rotate(${a*57.3} ${cx+Math.cos(a)*S(w)*.22} ${cy+Math.sin(a)*S(w)*.22})" fill="#4f7a52"/>`;}}
+  else if(kd==='lamp'){g+=`<circle cx="${X(x+w/2)}" cy="${Y(y+h/2)}" r="${S(w)/2}" fill="#f2dc9b" stroke="#c99a3a" stroke-width="2"/>`;}
+  else if(kd==='pend'){g+=`<circle cx="${X(x+w/2)}" cy="${Y(y+h/2)}" r="${S(w)/2}" fill="none" stroke="${'#b9532e'}" stroke-width="2" stroke-dasharray="5 4"/>`;}
+ });
+ const r=Math.max(11,Math.min(14,k*.13));
+ items.forEach((it,i)=>{
+  const[kd,x,y,w,h]=it;let cx=X(x+w/2),cy=Y(y+h/2);
+  if(kd==='rug'){cx=X(x)+r+4;cy=Y(y+h)-r-4;}
+  if(kd==='pend'){cy=Y(y)-r+4;cx=X(x+w)+2;}
+  g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${it[7]?'#b9532e':'#5a3d26'}" stroke="#fff" stroke-width="2"/><text x="${cx}" y="${cy+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" style="stroke:none">${i+1}</text>`;
+ });
+ svg.innerHTML=g;
+}
+function legend(){
+ const o=OPT[cur];
+ document.getElementById('legend').innerHTML=`<h3>${o.t}</h3><p class="why">${o.w}</p><ol>${o.items.map((it,i)=>`<li class="${it[7]?'c':''}"><b>${i+1}</b><span>${it[5]}<small>${it[6]}</small></span></li>`).join('')}</ol>`;
+}
+function set(o){cur=o;document.getElementById('tA').setAttribute('aria-pressed',o==='A');document.getElementById('tB').setAttribute('aria-pressed',o==='B');legend();draw();try{localStorage.setItem('sala-opt',o)}catch(e){}}
+document.getElementById('tA').onclick=()=>set('A');
+document.getElementById('tB').onclick=()=>set('B');
+const ro=new ResizeObserver(draw);ro.observe(fig);
+const mq=matchMedia('(prefers-color-scheme: dark)');mq.addEventListener('change',draw);
+const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+let saved='A';try{saved=localStorage.getItem('sala-opt')||'A'}catch(e){}
+set(saved==='B'?'B':'A');
+
+const SW=[
+ ['linear-gradient(90deg,#5b3b24,#7a5638 40%,#5b3b24 41%,#6e4c31)','Madera nogal','Mesa, mueble de TV, banca'],
+ ['repeating-linear-gradient(45deg,#d8c39a 0 5px,#bfa676 5px 8px)','Yute y mimbre','Alfombra, canastas, pantallas'],
+ ['#e9e1d2','Lino crudo','Cortinas, fundas, cojines'],
+ ['#b9532e','Terracota','Cojines, macetas de barro'],
+ ['#4f6b55','Verde eucalipto','Plantas, una manta'],
+ ['#2b2b2b','Hierro negro','Barra de cortina, lámparas']];
+document.getElementById('sw').innerHTML=SW.map(s=>`<div><i style="background:${s[0]}"></i><span>${s[1]}<small>${s[2]}</small></span></div>`).join('');
+
+const L=[
+ ['Lo básico',[
+  ['Sofá grande','Para 3 personas, en cuero café, lino o pana'],
+  ['Sofá pequeño o 2 butacas','Que hagan juego, pero no iguales'],
+  ['Mesa de centro de madera','Unos 110 × 70 cm, o un baúl'],
+  ['Mueble de TV','Madera, mínimo 150 cm de largo'],
+  ['Alfombra de yute grande','Mínimo 2,4 × 3 m'],
+  ['Butaca de lectura','Mimbre, madera o tapizada'],
+  ['Mesa de comedor y sillas','De 4 a 6 puestos'],
+  ['Aparador','Para el comedor']]],
+ ['Lo que da el estilo rústico',[
+  ['Cortinas de lino y barra de hierro','Mide el ventanal: el ancho × 1,5 de tela'],
+  ['Lámpara de pie','Pantalla de lino o ratán'],
+  ['Pantallas de ratán para las lámparas','Se enroscan; las originales se guardan'],
+  ['Colgante de ratán para el comedor','Unos 40 a 50 cm de diámetro'],
+  ['Planta grande y macetas de barro','Monstera, ficus o strelitzia'],
+  ['Manta tejida y 4 a 6 cojines','Lino, lana y un toque terracota'],
+  ['Canasta grande de mimbre','Para mantas'],
+  ['Cuadro o espejo grande con marco de madera','Para cubrir la pared dorada'],
+  ['Banca de entrada y perchero','Con canastas para zapatos'],
+  ['Mesa auxiliar de tronco','Junto al sofá']]]];
+const KEY='sala-tengo';let have={};try{have=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const list=document.getElementById('list');
+function render(){
+ list.innerHTML=L.map((g,gi)=>`<div class="group"><h3>${g[0]}</h3>${g[1].map((it,ii)=>{const id=`i${gi}-${ii}`;return `<label class="item" for="${id}"><input type="checkbox" id="${id}" ${have[id]?'checked':''}><span>${it[0]}<small>${it[1]}</small></span></label>`}).join('')}</div>`).join('');
+ count();
+}
+function count(){const total=L.reduce((a,g)=>a+g[1].length,0),n=Object.values(have).filter(Boolean).length,left=total-n;document.getElementById('left').textContent=left;document.getElementById('leftTxt').textContent=left===1?'cosa por comprar para la sala':'cosas por comprar para la sala'}
+list.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;have[e.target.id]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(have))}catch(x){}count()});
+document.getElementById('reset').onclick=()=>{have={};try{localStorage.removeItem(KEY)}catch(x){}render()};
+render();
+}
+</script>
+</body>
+</html>
