@@ -471,16 +471,16 @@ header{border-bottom:1px solid var(--line);margin-bottom:6px}
 .vword{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:1;pointer-events:none;white-space:nowrap;font:700 clamp(84px,19vw,300px)/.8 "Fredoka","Nunito","Arial Rounded MT Bold",sans-serif;letter-spacing:-.02em;color:rgba(255,255,255,.2)}
 .vword.in{animation:vwIn .6s cubic-bezier(.2,.7,.2,1)}
 @keyframes vwIn{from{opacity:0;transform:translate(-50%,-46%)}}
-.vtrack{position:relative;z-index:3;display:flex;align-items:center;gap:clamp(18px,4vw,56px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 calc(50% - min(31vw,190px));min-height:0;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.vtrack{position:relative;z-index:3;display:flex;align-items:center;gap:clamp(18px,4vw,56px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:36px calc(50% - min(31vw,190px));margin:-36px 0;min-height:0;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .vtrack::-webkit-scrollbar{display:none}
 .vslide{flex:none;scroll-snap-align:center;width:min(62vw,380px);aspect-ratio:3/4;max-height:56svh;border:0;padding:0;border-radius:30px;overflow:hidden;cursor:pointer;background:rgba(255,255,255,.2);
   box-shadow:0 30px 60px -20px rgba(20,8,16,.55),0 0 0 1px rgba(255,255,255,.25);transform:scale(.84);opacity:.5;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .5s}
 .vslide.on{transform:none;opacity:1}
 .vslide img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .vslide.on:hover img{transform:scale(1.03)}
-.vslide.cut.on:hover img{transform:scale(1.15)}
+.vslide.cut.on:hover img{transform:none}
 .vslide.cut{background:transparent;box-shadow:none;border-radius:0;overflow:visible}
-.vslide.cut img{object-fit:contain;padding:0;transform:scale(1.12);filter:drop-shadow(0 28px 26px rgba(20,8,16,.38)) drop-shadow(0 4px 6px rgba(20,8,16,.2))}
+.vslide.cut img{object-fit:contain;padding:0;filter:drop-shadow(0 28px 26px rgba(20,8,16,.38)) drop-shadow(0 4px 6px rgba(20,8,16,.2))}
 .vslide .vph{display:grid;place-items:center;height:100%;font-size:64px}
 .vz .vtrack{animation:vIn .8s cubic-bezier(.2,.7,.2,1) both}
 @keyframes vIn{from{opacity:0;transform:translateY(24px) scale(.96)}}
@@ -565,6 +565,22 @@ body:has(.buybar:not([hidden])) .toast{bottom:calc(100px + env(safe-area-inset-b
   .cz .opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cz .opt2{padding:6px;font-size:11px;gap:2px}.cz .opt2 b{font-size:12px;line-height:1.15}.cz .opt2 small{font-size:10px}.cz .opt2 .p{font-size:10.5px}
   .buybar{padding-left:18px}.vcta{padding:0 20px;font-size:15px}
 }
+
+.cz .pick{position:relative}
+.stepar{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:2}
+.stepar button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.stepar button svg{width:15px;height:15px}.stepar button+button svg{transform:scaleX(-1)}
+.stepar button:hover:not(:disabled){background:rgba(255,255,255,.28)}.stepar button:disabled{opacity:.3;cursor:default}
+.cz .pick>h3:first-of-type,.cz .pick>.seg2:first-of-type{margin-right:74px}
+.czbar{gap:6px;padding-top:8px}
+.czback{min-height:32px;padding:0 12px 0 8px;font-size:12px;border-color:rgba(255,255,255,.35)}.czback svg{width:15px;height:15px}
+.ctabs{gap:2px}
+.ctabs button{min-height:32px;border:0;padding:0 10px 0 4px;font:700 12px var(--body);opacity:.72;gap:6px;background:transparent}
+.ctabs .n{width:20px;height:20px;font-size:10.5px}
+.ctabs button.now{opacity:1;background:rgba(255,255,255,.18);color:#fff}.ctabs button.now .n{background:#fff;color:var(--t)}
+.ctabs button.done{opacity:.9}
+.ctabs li:not(:last-child)::after{content:"";display:inline-block;width:10px;height:1px;background:rgba(255,255,255,.45);vertical-align:middle;margin-left:2px}
+.ctabs li{display:flex;align-items:center}
 </style>
 
 <div class="wrap">
@@ -1589,6 +1605,7 @@ function boneSvg(fill, text) {
     <circle cx="60" cy="16" r="3.5" fill="rgba(0,0,0,.28)"/>
     ${text ? `<text x="60" y="${text.length > 7 ? 43 : 45}" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="600" font-size="${text.length > 8 ? 11 : text.length > 6 ? 14 : 17}" fill="${dark ? "#fff" : "#2a3550"}">${esc(text)}</text>` : ""}</svg>`;
 }
+const stepArrows = (st, n, k) => `<div class="stepar"><button type="button" data-${k}="${st - 1}" ${st > 1 ? "" : "disabled"} aria-label="Paso anterior">${ICO.l}</button><button type="button" data-${k}="${st + 1}" ${st < n ? "" : "disabled"} aria-label="Siguiente paso">${ICO.l}</button></div>`;
 function colPanel() {
   const e = cEstilo(), k = kindOf(e), A = S.ajustes || {};
   if (col.step === 1) return `<h3>Talla</h3><div class="opts">${cTallas().map(t => `<button type="button" class="opt2" data-cset="talla" data-v="${esc(t.id)}" aria-pressed="${t.id === col.talla}"><b>${esc(t.id)}</b>${t.cm ? `<small>${esc(t.cm)}</small>` : ""}${t.ejemplos ? `<small>${esc(t.ejemplos)}</small>` : ""}</button>`).join("")}</div>
@@ -1724,7 +1741,7 @@ function renderLlavero() {
     <div class="czgrid">
       <div class="czside">
         <div class="czhead"><span class="kick">${ll.matchy ? "Matchy Duo · 2. tu llavero" : "Llavero Doggy Pops"}</span><h1>${ll.matchy ? "Tu llavero" : "Llavero con nombre"}</h1><p class="scr" id="llScr">${esc(llScr())}</p></div>
-        <div class="pick">${llPanel()}</div>
+        <div class="pick">${stepArrows(ll.step, LL_STEPS.length, "llst")}${llPanel()}</div>
       </div>
       <div class="prev czprev" id="llPrev" aria-live="polite">${llPreview()}</div>
     </div>${inspBtn()}
@@ -1755,7 +1772,7 @@ function renderCollar() {
     <div class="czgrid">
       <div class="czside">
         <div class="czhead"><span class="kick">${col.matchy ? "Matchy Duo · 1. su collar" : "Collar Doggy Pops"}</span><h1>${esc(e?.nombre || "Su collar")}</h1><p class="scr" id="czScr">${esc(nombreUsado() ? "para " + nombreUsado().charAt(0) + nombreUsado().slice(1).toLowerCase() : "hecho a mano")}</p></div>
-        <div class="pick" id="colPanel">${colPanel()}</div>
+        <div class="pick" id="colPanel">${stepArrows(col.step, COL_STEPS.length, "cst")}${colPanel()}</div>
       </div>
       <div class="prev czprev" id="colPrev" aria-live="polite">${colPreview()}</div>
     </div>${inspBtn()}
@@ -1845,6 +1862,7 @@ $("#hp").addEventListener("click", e => {
   if (t.dataset.rm) { crea.sel.splice(+t.dataset.rm, 1); return renderCrea(); }
   if (t.dataset.cst && +t.dataset.cst === 5 && colFaltan().length) toast("Falta: " + colFaltan().join(" · "));
   if (t.dataset.cst) { col.step = +t.dataset.cst; renderCollar(); $("#hp").scrollTo({ top: 0, behavior: "smooth" }); return; }
+  if (t.dataset.cset === "talla" && col.step === 1) { col.talla = t.dataset.v; renderCollar(); setTimeout(() => { if (view === "collar" && col.step === 1) { col.step = 2; renderCollar(); } }, 260); return; }
   if (t.dataset.cset) { col[t.dataset.cset] = t.dataset.v; if (t.dataset.cset === "estilo") col.cordones = col.cordones.slice(0, maxCords()); return renderCollar(); }
   if (t.dataset.ctog) {
     const k = t.dataset.ctog, v = t.dataset.v, arr = col[k], i = arr.indexOf(v), max = k === "cordones" ? maxCords() : k === "cuentas" ? maxCuent() : maxColg();
