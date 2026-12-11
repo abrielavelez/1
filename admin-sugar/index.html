@@ -478,6 +478,9 @@ header{border-bottom:1px solid var(--line);margin-bottom:6px}
 .vslide.on{transform:none;opacity:1}
 .vslide img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .vslide.on:hover img{transform:scale(1.03)}
+.vslide.cut.on:hover img{transform:scale(1.15)}
+.vslide.cut{background:transparent;box-shadow:none;border-radius:0;overflow:visible}
+.vslide.cut img{object-fit:contain;padding:0;transform:scale(1.12);filter:drop-shadow(0 28px 26px rgba(20,8,16,.38)) drop-shadow(0 4px 6px rgba(20,8,16,.2))}
 .vslide .vph{display:grid;place-items:center;height:100%;font-size:64px}
 .vz .vtrack{animation:vIn .8s cubic-bezier(.2,.7,.2,1) both}
 @keyframes vIn{from{opacity:0;transform:translateY(24px) scale(.96)}}
@@ -684,6 +687,7 @@ const SCHEMAS = {
       { k: "nombre", t: "text", label: "Nombre", req: true },
       { k: "detalle", t: "text", label: "Detalle corto" },
       { k: "fotoId", t: "photo", label: "Foto de ejemplo", help: "Es la foto grande del visor de la portada y del paso 1. Mejor vertical (3:4)." },
+      { k: "sinFondo", t: "toggle", label: "La foto no tiene fondo (PNG recortado)", help: "Actívalo si subiste el collar recortado: se ve flotando sobre el color, sin marco." },
       { k: "tono", t: "color", label: "Color de fondo en la web", help: "El fondo de la portada y del armador cambia a este tono." },
       { k: "corto", t: "text", label: "Palabra gigante de fondo", help: "Vacío = la última palabra del nombre (ej. PLACA)." },
       { k: "base", t: "number", label: "Precio base ($)" },
@@ -1222,9 +1226,9 @@ function vzSlides(cat = vzCat) {
       img: (homeCfgX().llaveroFotoId ? blob(homeCfgX().llaveroFotoId) : "") || (p ? prodImg(p) : "") || itemImg(g),
       go: () => { ll.matchy = false; ll.marca = "doggy"; ll.step = 1; renderLlavero(); } }];
   }
-  if (cat === "matchy") return E.map(e => ({ nombre: e.nombre, word: "MATCHY", det: "Su collar + tu llavero a juego, con los mismos colores", precio: (+e.base || 0) + llBase(), tono: tonoOf(e), img: slideImg(e),
+  if (cat === "matchy") return E.map(e => ({ nombre: e.nombre, word: "MATCHY", det: "Su collar + tu llavero a juego, con los mismos colores", precio: (+e.base || 0) + llBase(), tono: tonoOf(e), img: slideImg(e), cut: !!e.sinFondo,
     go: () => { col.estilo = e.id; col.matchy = true; col.inspo = null; col.step = 1; renderCollar(); } }));
-  return E.map(e => ({ nombre: e.nombre, word: wordOf(e), det: e.detalle || "", precio: +e.base || 0, tono: tonoOf(e), img: slideImg(e),
+  return E.map(e => ({ nombre: e.nombre, word: wordOf(e), det: e.detalle || "", precio: +e.base || 0, tono: tonoOf(e), img: slideImg(e), cut: !!e.sinFondo,
     go: () => { col.estilo = e.id; col.matchy = false; col.inspo = null; col.step = 1; renderCollar(); } }));
 }
 const two = n => String(n).padStart(2, "0");
@@ -1236,7 +1240,7 @@ function renderHero() {
   $("#hp").innerHTML = `<section class="vz" id="vz" style="--t:${esc(e?.tono || TONOS[0])}">${pbar()}
     <div class="vtop"><nav class="vchips" aria-label="Productos">${chips}</nav><span class="vidx">${idx}</span></div>
     <div class="vword" id="vzWord" aria-hidden="true">${esc(e?.word || "")}</div>
-    ${L.length ? `<div class="vtrack" id="vzTrack" aria-label="${esc(lab)}">${L.map((x, i) => `<button type="button" class="vslide ${i === vzI ? "on" : ""}" data-vz="${i}" aria-label="${esc(x.nombre)}: personalizar">${x.img ? `<img src="${esc(x.img)}" alt="" ${i > 1 ? 'loading="lazy"' : ""}>` : `<span class="vph">🐾</span>`}</button>`).join("")}</div>` : `<div class="vempty">Pronto ✨</div>`}
+    ${L.length ? `<div class="vtrack" id="vzTrack" aria-label="${esc(lab)}">${L.map((x, i) => `<button type="button" class="vslide ${i === vzI ? "on" : ""}${x.cut ? " cut" : ""}" data-vz="${i}" aria-label="${esc(x.nombre)}: personalizar">${x.img ? `<img src="${esc(x.img)}" alt="" ${i > 1 ? 'loading="lazy"' : ""}>` : `<span class="vph">🐾</span>`}</button>`).join("")}</div>` : `<div class="vempty">Pronto ✨</div>`}
     ${e ? `<div class="vfoot"><div class="vinfo"><span class="kick">${esc(lab)} <b class="kidx">${idx}</b></span><h1 id="vzName">${esc(e.nombre)}</h1><p class="scr">Hecho a mano para tu peludito</p><p class="det"><b id="vzPrice">desde ${money(e.precio)}</b><span id="vzDet">${esc(e.det)}</span></p></div>
       <div class="vbuy">${L.length > 1 ? `<div class="varr"><button type="button" data-vzs="-1" aria-label="Anterior">${ICO.l}</button><button type="button" data-vzs="1" aria-label="Siguiente">${ICO.r}</button></div>` : ""}<button type="button" class="vcta" data-go="vzgo">Personalizar <span aria-hidden="true">›</span></button></div>
       ${L.length > 1 ? `<div class="vswipe" aria-hidden="true"><i></i>Desliza para ver más<span>→</span></div>` : ""}</div>` : ""}
