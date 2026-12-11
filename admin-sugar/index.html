@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fredoka:wght@500;700&family=Nunito:wght@600;800;900&family=Bagel+Fat+One&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@500;600&family=Abril+Fatface&family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;800;900&family=Bagel+Fat+One&family=Caveat:wght@700&family=Sniglet:wght@400;800&display=swap">
 <style>
 /* Layout: a back-office for one person on a phone — sticky header, four tabs, long scannable lists, full-screen editor sheet, plus a full-screen home preview built from the same data. Sugar pastel world, single theme by choice. */
 :root{
@@ -114,7 +114,7 @@ h1 span{color:var(--pink)}
 .gate{max-width:420px;margin:60px auto;text-align:center;background:#fff;border:2px solid var(--line);border-radius:18px;padding:22px}
 
 /* ---------- public site preview: hero (from Canva) + shop ---------- */
-.hp{position:fixed;inset:0;z-index:80;overflow:auto;background:#2E8BE0;--mono:"IBM Plex Mono","Courier New",monospace;--glass:rgba(255,255,255,.22)}
+.hp{position:fixed;inset:0;z-index:80;overflow:auto;background:#2E8BE0;--mono:"Nunito","Avenir Next",system-ui,sans-serif;--glass:rgba(255,255,255,.22)}
 .hp-close{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));border:2px solid var(--ink);border-radius:999px;background:#fff;padding:6px 14px;font:600 12px var(--mono);cursor:pointer;z-index:95}
 .gl{background:var(--glass);border:1.5px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);
   box-shadow:inset 0 2px 1px rgba(255,255,255,.8),inset 0 -8px 16px rgba(120,180,255,.18),0 10px 24px rgba(10,50,120,.22)}
@@ -141,7 +141,7 @@ h1 span{color:var(--pink)}
 .shop .top .lg{height:58px;width:auto;cursor:pointer;filter:drop-shadow(0 3px 6px rgba(10,40,100,.35))}
 .shop .top .lg.dg{background:rgba(255,248,214,.9);border-radius:16px;padding:4px 10px;filter:drop-shadow(0 3px 6px rgba(10,40,100,.25))}
 .hero .doggy{background:rgba(255,248,214,.55)}
-.shop .top .tt{flex:1;min-width:0;text-align:center;font:400 clamp(22px,3vw,36px)/1 "Abril Fatface",Georgia,serif;color:#fff;text-shadow:0 2px 10px rgba(10,40,100,.45)}
+.shop .top .tt{flex:1;min-width:0;text-align:center;font:800 clamp(22px,3vw,36px)/1 "Sniglet","Nunito","Arial Rounded MT Bold",sans-serif;color:#fff;text-shadow:0 2px 10px rgba(10,40,100,.45)}
 .bubbles{position:relative;z-index:1;display:flex;gap:clamp(10px,1.6vw,22px);overflow-x:auto;padding:6px clamp(14px,3vw,40px) 14px;scrollbar-width:none;max-width:1280px;margin:0 auto}
 .bub2{--s:clamp(70px,8vw,104px);flex:none;display:grid;justify-items:center;align-content:start;gap:6px;background:none;border:0;cursor:pointer;width:var(--s);color:#fff;font:700 13px/1.15 var(--body);text-shadow:0 1px 3px rgba(0,30,80,.6);text-align:center}
 .bub2 .ring{width:var(--s);height:var(--s);flex:none;box-sizing:border-box;border-radius:50%;padding:4px;background:linear-gradient(140deg,rgba(255,255,255,.9),rgba(255,255,255,.35));box-shadow:0 8px 16px rgba(10,40,100,.25)}
@@ -162,7 +162,7 @@ h1 span{color:var(--pink)}
 .stage .big img{display:block;max-width:100%;max-height:74svh;width:auto;height:auto;object-fit:contain;border-radius:14px;animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
 @keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
 .info{border-radius:24px;padding:18px;display:grid;gap:10px}
-.info h1{margin:0;font:400 clamp(30px,3.4vw,46px)/1 "Abril Fatface",Georgia,serif;color:#fff;text-shadow:0 2px 10px rgba(10,40,100,.45)}
+.info h1{margin:0;font:800 clamp(30px,3.4vw,46px)/1 "Sniglet","Nunito","Arial Rounded MT Bold",sans-serif;color:#fff;text-shadow:0 2px 10px rgba(10,40,100,.45)}
 .info .pr{font:600 22px var(--mono);color:#fff;text-shadow:0 1px 4px rgba(10,40,100,.5)}
 .info p{margin:0;color:#fff;font-weight:700;text-shadow:0 1px 4px rgba(10,40,100,.55)}
 .info .stk{font:600 13px var(--mono);color:#fff}
@@ -243,7 +243,7 @@ h1 span{color:var(--pink)}
 .prev .hang{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:440px}
 .prev .hang img{height:clamp(90px,14vh,150px);width:auto;max-width:150px;object-fit:contain;border-radius:12px;background:rgba(255,255,255,.6);padding:4px;animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
 .prev .tot{font:600 24px var(--mono);color:#fff;text-shadow:0 1px 4px rgba(10,40,100,.5)}
-.prev h2{margin:0;font:400 clamp(28px,3vw,40px)/1 "Abril Fatface",Georgia,serif;color:#fff;text-shadow:0 2px 10px rgba(10,40,100,.45)}
+.prev h2{margin:0;font:800 clamp(28px,3vw,40px)/1 "Sniglet","Nunito","Arial Rounded MT Bold",sans-serif;color:#fff;text-shadow:0 2px 10px rgba(10,40,100,.45)}
 .prev .hint{color:#fff;font-weight:700;text-shadow:0 1px 3px rgba(0,30,80,.6);text-align:center}
 .pick{border-radius:24px;padding:16px;display:grid;gap:12px}
 .pick h3{margin:0;font:600 13px var(--mono);color:#fff;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,30,80,.5)}
@@ -273,7 +273,7 @@ h1 span{color:var(--pink)}
 .linkb{border:0;background:none;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
 .collar2 .tag2{z-index:3;border-radius:2.6cqw;background:rgba(255,255,255,.94);padding:0 0 1cqw;box-shadow:0 1cqw 2.4cqw rgba(0,0,0,.2);overflow:hidden;min-width:16cqw;margin-top:1cqw}
 .collar2 .tag2 img{width:100%;height:5cqw;object-fit:cover}
-.collar2 .tag2 b{padding:.8cqw 2.4cqw 0;font-family:"Abril Fatface",Georgia,serif;font-weight:400}
+.collar2 .tag2 b{padding:.8cqw 2.4cqw 0;font-family:"Sniglet","Nunito","Arial Rounded MT Bold",sans-serif;font-weight:800}
 .collar2 .cu{z-index:3;filter:drop-shadow(0 0 .3cqw #2A1638) drop-shadow(0 .5cqw .6cqw rgba(0,0,0,.4));border-radius:50%;background:var(--c);box-shadow:inset 0 .4cqw .3cqw rgba(255,255,255,.6),inset 0 -.4cqw .4cqw rgba(0,0,0,.15),0 .3cqw .6cqw rgba(0,0,0,.25)}
 .collar2 .cu.dona{background:radial-gradient(circle,transparent 26%,var(--c) 28%)}
 .collar2 .cu.tallarin{border-radius:1.2cqw;background:repeating-linear-gradient(90deg,var(--c) 0 .9cqw,rgba(255,255,255,.55) .9cqw 1.2cqw)}
@@ -348,7 +348,7 @@ h1 span{color:var(--pink)}
 .lines li{display:flex;justify-content:space-between;gap:8px}
 /* cart */
 .cart{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:96;border-radius:24px 0 0 24px;padding:18px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;background:rgba(255,255,255,.75)}
-.cart h3{margin:0;font:400 30px "Abril Fatface",Georgia,serif}
+.cart h3{margin:0;font:800 30px "Sniglet","Nunito","Arial Rounded MT Bold",sans-serif}
 .cart ul{list-style:none;margin:0;padding:0;overflow:auto;display:grid;gap:8px;align-content:start}
 .cart li{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:6px}
 .cart li img{width:52px;height:52px;object-fit:contain}
@@ -441,7 +441,7 @@ header{border-bottom:1px solid var(--line);margin-bottom:6px}
 .pinfo span{font:500 11px var(--body);padding:2px 7px;border-radius:6px;background:#F1F3F6;color:#3B4252;border:1px solid var(--line)}
 .pinfo span.warn{background:#FFF4E5;color:#9A5B00;border-color:#FAD7A0}
 .pinfo span.pr{background:#EEF6EE;color:#1E6B34;border-color:#C6E4CC;font-weight:600}
-.hp{--body:"Nunito","Avenir Next","Segoe UI",system-ui,sans-serif;--display:"Fredoka","Arial Rounded MT Bold",sans-serif;font-family:var(--body)}
+.hp{--body:"Nunito","Avenir Next","Segoe UI",system-ui,sans-serif;--display:"Sniglet","Nunito","Arial Rounded MT Bold",sans-serif;font-family:var(--body)}
 
 
 /* ===== front v2: big viewer + personalizer (tone per collar type) ===== */
@@ -468,7 +468,7 @@ header{border-bottom:1px solid var(--line);margin-bottom:6px}
 .vchip span{opacity:.6;font-weight:700}.vchip:hover{background:rgba(255,255,255,.14)}.vchip:active{transform:scale(.96)}
 .vchip.on{background:#fff;color:#2a1a24;border-color:#fff}
 .vchip.promo{position:relative;background:rgba(255,255,255,.12);margin-left:14px}.vchip.promo .hat{position:absolute;left:-16px;top:-14px;width:34px;height:30px;transform:rotate(-18deg);pointer-events:none}
-.vword{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:1;pointer-events:none;white-space:nowrap;font:700 clamp(84px,19vw,300px)/.8 "Fredoka","Nunito",sans-serif;letter-spacing:-.02em;color:rgba(255,255,255,.2)}
+.vword{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:1;pointer-events:none;white-space:nowrap;font:700 clamp(84px,19vw,300px)/.8 "Sniglet","Nunito","Arial Rounded MT Bold",sans-serif;letter-spacing:-.02em;color:rgba(255,255,255,.2)}
 .vword.in{animation:vwIn .6s cubic-bezier(.2,.7,.2,1)}
 @keyframes vwIn{from{opacity:0;transform:translate(-50%,-46%)}}
 .vtrack{position:relative;z-index:3;display:flex;align-items:center;gap:clamp(18px,4vw,56px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 calc(50% - min(31vw,190px));min-height:0;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
@@ -487,11 +487,11 @@ header{border-bottom:1px solid var(--line);margin-bottom:6px}
 .vempty{display:grid;place-items:center;font:800 22px var(--body)}
 .vfoot{position:relative;z-index:4;display:grid;grid-template-columns:1fr auto;align-items:end;gap:14px 28px;padding:10px clamp(16px,4vw,48px) calc(18px + env(safe-area-inset-bottom,0px))}
 .kick{font:800 11px var(--body);letter-spacing:.22em;text-transform:uppercase;opacity:.8}.kick b{font-weight:800;margin-left:6px}
-.vinfo h1,.czhead h1{margin:4px 0 0;font:700 clamp(34px,5.4vw,72px)/.95 "Fredoka","Nunito",sans-serif;text-transform:uppercase;letter-spacing:-.01em}
-.scr{margin:2px 0 0;font:400 clamp(26px,3.2vw,40px)/1.1 "Great Vibes",cursive}
-.vinfo .det{margin:8px 0 0;max-width:56ch;font:600 14px/1.4 var(--body);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.vinfo .det b{font:700 20px "Fredoka",sans-serif}.vinfo .det span{opacity:.82}
+.vinfo h1,.czhead h1{margin:4px 0 0;font:700 clamp(34px,5.4vw,72px)/.95 "Sniglet","Nunito","Arial Rounded MT Bold",sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.scr{margin:6px 0 0;font:800 clamp(15px,1.5vw,19px)/1.3 "Nunito",sans-serif;opacity:.9}
+.vinfo .det{margin:8px 0 0;max-width:56ch;font:600 14px/1.4 var(--body);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.vinfo .det b{font:700 20px "Sniglet","Nunito","Arial Rounded MT Bold",sans-serif}.vinfo .det span{opacity:.82}
 .vbuy{display:flex;align-items:center;gap:16px}
-.vprice{font:700 clamp(22px,2.6vw,34px) "Fredoka",sans-serif;white-space:nowrap}
+.vprice{font:700 clamp(22px,2.6vw,34px) "Sniglet","Nunito","Arial Rounded MT Bold",sans-serif;white-space:nowrap}
 .vcta{min-height:52px;border:0;border-radius:999px;padding:0 26px;background:#fff;color:#2a1a24;font:800 16px var(--body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 24px rgba(20,8,16,.25);transition:transform .15s,box-shadow .2s}
 .vcta span{transition:transform .2s}.vcta:hover span{transform:translateX(3px)}.vcta:active{transform:scale(.97)}
 .vcta.wa{background:#1FAF5A;color:#fff}.vcta:disabled{opacity:.45;cursor:not-allowed}
@@ -512,7 +512,7 @@ header{border-bottom:1px solid var(--line);margin-bottom:6px}
 @media (max-height:700px) and (max-width:760px){.vinfo .scr{display:none}.vslide{max-height:44svh}}
 /* menu */
 .vmenu .box{width:min(440px,100%);background:rgba(255,255,255,.94);color:#2a1a24;gap:4px}
-.vm-h{display:flex;justify-content:space-between;align-items:center;font:700 22px "Fredoka",sans-serif}.vm-h .pb-ic{background:#f2edf0;color:#2a1a24}
+.vm-h{display:flex;justify-content:space-between;align-items:center;font:700 22px "Sniglet","Nunito","Arial Rounded MT Bold",sans-serif}.vm-h .pb-ic{background:#f2edf0;color:#2a1a24}
 .vm-g{margin:12px 0 2px;font:800 11px var(--body);letter-spacing:.2em;text-transform:uppercase;color:#8a7781}
 .vm-it{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;border:0;background:none;border-radius:14px;padding:12px;cursor:pointer;color:inherit;transition:background .2s}
 .vm-it:hover{background:#f6f1f4}.vm-it b{font:800 16px var(--body)}.vm-it small{grid-column:1;font:600 13px var(--body);color:#7a6a73}.vm-it span{grid-row:1/3;grid-column:2;font-size:18px}
@@ -536,7 +536,7 @@ body:has(.buybar:not([hidden])) .toast{bottom:calc(100px + env(safe-area-inset-b
 .cz .pick{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:none;border-radius:24px}
 .cz .pick h3{text-shadow:none}.cz .hint{text-shadow:none}
 .czprev{grid-template-columns:minmax(0,1fr);position:sticky;top:84px;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;min-height:0;padding:0}
-.czprev h2{font:400 clamp(30px,3.4vw,46px)/1 "Great Vibes",cursive;text-shadow:none}
+.czprev h2{font:800 clamp(24px,2.6vw,34px)/1 "Sniglet","Nunito","Arial Rounded MT Bold",sans-serif;text-shadow:none}
 .czprev .collar2{width:100%;max-width:640px;filter:drop-shadow(0 24px 30px rgba(20,8,16,.35))}
 .cz .inspfab{bottom:calc(100px + env(safe-area-inset-bottom,0px));background:rgba(20,10,18,.6);box-shadow:none}
 .buybar{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(760px,calc(100% - 24px));box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 22px;border-radius:999px;
@@ -546,14 +546,14 @@ body:has(.buybar:not([hidden])) .toast{bottom:calc(100px + env(safe-area-inset-b
 .czsum{position:absolute;z-index:6;top:0;right:0;max-width:min(300px,calc(100% - 8px));color:#fff}
 .czsum summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-left:auto;padding:7px 12px 7px 10px;border-radius:999px;background:rgba(20,10,18,.42);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.3);font:700 12px var(--body);white-space:nowrap;float:right}
 .czsum summary::-webkit-details-marker{display:none}.czsum summary svg{width:15px;height:15px}
-.czsum summary b{font:700 14px "Fredoka",sans-serif}
+.czsum summary b{font:700 14px "Sniglet","Nunito","Arial Rounded MT Bold",sans-serif}
 .czsum summary::after{content:"";width:6px;height:6px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
 .czsum[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
 .czsum .ocard{clear:both;position:relative;top:6px;width:min(300px,calc(100vw - 40px));box-sizing:border-box;margin-left:auto;padding:6px 12px;border-radius:16px;background:rgba(20,10,18,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 34px rgba(20,8,16,.35);color:#fff;font-size:13px;max-height:46vh;overflow:auto}
 .czsum .ocard .ol{border-bottom-color:rgba(255,255,255,.15)}.czsum .ocard .ol:last-child{border-bottom:0}.czsum .ocard .ox{background:rgba(255,255,255,.2);color:#fff}
 .czsum .ocard .otot b{font-size:15px;color:#fff}
 .bbtot{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}.bbtot small{font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bbtot b{font:700 clamp(24px,3vw,32px)/1 "Fredoka",sans-serif}
+.bbtot b{font:700 clamp(24px,3vw,32px)/1 "Sniglet","Nunito","Arial Rounded MT Bold",sans-serif}
 .bbact{display:flex;gap:8px;flex:none}
 .bbadd{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;position:relative}
 .bbadd svg{width:22px;height:22px}.bbadd span{position:absolute;right:8px;top:6px;font:800 14px var(--body)}.bbadd:disabled{opacity:.4}
@@ -1303,12 +1303,12 @@ const inspImg = x => x.fotoId ? blob(x.fotoId) : x.fotoSrc;
 const inspGrid = () => `<div class="igal">${inspList().map(x => `<button type="button" class="ig" data-insp="${esc(x.id)}" aria-label="${esc(x.nombre)}"><img src="${esc(inspImg(x))}" alt="" loading="lazy"><span>${esc(x.nombre)}</span></button>`).join("") || `<div class="emptyg">Pronto ✨</div>`}</div>`;
 function openInspPop() {
   let o = $("#hpInsp"); if (!o) { o = document.createElement("div"); o.id = "hpInsp"; o.className = "srch"; $("#hp").appendChild(o); }
-  o.innerHTML = `<div class="box gl"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font:400 26px 'Abril Fatface',Georgia,serif;color:#2a3550">📸 Inspiración</h3><button type="button" class="iconbtn" data-go="closeinsp" aria-label="Cerrar" style="background:#fff">✕</button></div><p class="hint2" style="margin:0">Collares reales que ya hicimos. Toca uno para verlo grande.</p>${inspGrid()}</div>`;
+  o.innerHTML = `<div class="box gl"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font:800 26px 'Sniglet','Nunito',sans-serif;color:#2a3550">📸 Inspiración</h3><button type="button" class="iconbtn" data-go="closeinsp" aria-label="Cerrar" style="background:#fff">✕</button></div><p class="hint2" style="margin:0">Collares reales que ya hicimos. Toca uno para verlo grande.</p>${inspGrid()}</div>`;
 }
 function openInspOne(id) {
   const x = S.data.inspiracion.find(i => i.id === id); if (!x) return; const L = inspList(), k = L.indexOf(x);
   let o = $("#hpInsp"); if (!o) { o = document.createElement("div"); o.id = "hpInsp"; o.className = "srch"; $("#hp").appendChild(o); }
-  o.innerHTML = `<div class="box gl ione"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font:400 24px 'Abril Fatface',Georgia,serif;color:#2a3550">${esc(x.nombre)}</b><button type="button" class="iconbtn" data-go="closeinsp" aria-label="Cerrar" style="background:#fff">✕</button></div>
+  o.innerHTML = `<div class="box gl ione"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font:800 24px 'Sniglet','Nunito',sans-serif;color:#2a3550">${esc(x.nombre)}</b><button type="button" class="iconbtn" data-go="closeinsp" aria-label="Cerrar" style="background:#fff">✕</button></div>
     <div class="ibig">${L.length > 1 ? `<button type="button" class="arr l" data-insp="${esc(L[(k - 1 + L.length) % L.length].id)}" aria-label="Anterior">‹</button>` : ""}<img src="${esc(inspImg(x))}" alt="${esc(x.nombre)}">${L.length > 1 ? `<button type="button" class="arr r" data-insp="${esc(L[(k + 1) % L.length].id)}" aria-label="Siguiente">›</button>` : ""}</div>
     ${x.nota ? `<p class="hint2" style="margin:0">${esc(x.nota)}</p>` : ""}
     <div class="row2"><button type="button" class="btnp" data-inspgo="${esc(x.id)}">Quiero uno así 🎨</button><button type="button" class="btnp" style="background:#fff;color:#2a3550" data-go="inspall">Ver todas</button></div></div>`;
@@ -1377,7 +1377,7 @@ function openCheckout(items, brand, fromCart = false) {
   pendingOrder = { items, brand }; pendingFromCart = fromCart;
   const total = items.reduce((a, it) => a + (+it.precio || 0) * (it.q || 1), 0);
   let o = $("#hpCheckout"); if (!o) { o = document.createElement("div"); o.id = "hpCheckout"; o.className = "srch"; $("#hp").appendChild(o); }
-  o.innerHTML = `<form class="box gl ckf" id="ckForm"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font:400 26px 'Abril Fatface',Georgia,serif">Hacer mi pedido</h3><button type="button" class="iconbtn" data-go="closeck" aria-label="Cerrar" style="background:#fff">✕</button></div>
+  o.innerHTML = `<form class="box gl ckf" id="ckForm"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font:800 26px 'Sniglet','Nunito',sans-serif">Hacer mi pedido</h3><button type="button" class="iconbtn" data-go="closeck" aria-label="Cerrar" style="background:#fff">✕</button></div>
     <ul class="lines" style="color:var(--ink);text-shadow:none">${items.map(it => `<li><span>${it.q > 1 ? it.q + " × " : ""}${esc(it.nombre)}</span><span>${money((+it.precio || 0) * (it.q || 1))}</span></li>`).join("")}<li style="font-size:16px"><b>Total</b><b>${money(total)}</b></li></ul>
     <label class="ckl">Tu nombre<input class="inpt" id="ckName" required autocomplete="name" placeholder="Ej. Ana Torres"></label>
     <label class="ckl">Tu WhatsApp<input class="inpt" id="ckPhone" required inputmode="tel" autocomplete="tel" placeholder="Ej. 0991234567"></label>
@@ -1587,7 +1587,7 @@ function boneSvg(fill, text) {
     <g fill="${paint}" opacity="${op}"><rect x="20" y="21" width="80" height="28" rx="4"/><circle cx="20" cy="21" r="14"/><circle cx="20" cy="49" r="14"/><circle cx="100" cy="21" r="14"/><circle cx="100" cy="49" r="14"/></g>
     ${fill === "clear" ? `<g fill="none" stroke="#fff" stroke-width="1.6" opacity=".95"><circle cx="20" cy="21" r="14"/><circle cx="100" cy="49" r="14"/></g>` : ""}
     <circle cx="60" cy="16" r="3.5" fill="rgba(0,0,0,.28)"/>
-    ${text ? `<text x="60" y="${text.length > 7 ? 43 : 45}" text-anchor="middle" font-family="Abril Fatface, Georgia, serif" font-size="${text.length > 8 ? 11 : text.length > 6 ? 14 : 17}" fill="${dark ? "#fff" : "#2a3550"}">${esc(text)}</text>` : ""}</svg>`;
+    ${text ? `<text x="60" y="${text.length > 7 ? 43 : 45}" text-anchor="middle" font-family="Sniglet, Nunito, sans-serif" font-weight="800" font-size="${text.length > 8 ? 11 : text.length > 6 ? 14 : 17}" fill="${dark ? "#fff" : "#2a3550"}">${esc(text)}</text>` : ""}</svg>`;
 }
 function colPanel() {
   const e = cEstilo(), k = kindOf(e), A = S.ajustes || {};
