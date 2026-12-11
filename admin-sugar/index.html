@@ -459,7 +459,10 @@ header{border-bottom:1px solid var(--line);margin-bottom:6px}
 .pb-ic svg{width:21px;height:21px}.pb-ic:hover{background:rgba(255,255,255,.3)}.pb-ic:active{transform:scale(.94)}
 .pb-ic.dk{background:rgba(20,10,18,.55)}.pb-ic.bag{background:rgba(255,255,255,.85);color:#2a1a24}
 .pb-ic .n{position:absolute;right:-2px;bottom:-2px;min-width:18px;height:18px;border-radius:9px;background:#1b1016;color:#fff;font:700 10px/18px var(--body);text-align:center;padding:0 4px;box-sizing:border-box}
-.vchips{position:relative;z-index:5;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:14px clamp(16px,4vw,48px) 4px;justify-content:center}
+.vtop{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(16px,4vw,48px) 4px}
+.vidx{flex:none;font:800 13px var(--body);letter-spacing:.2em;opacity:.75}
+.kidx{display:none}
+.vchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;min-width:0}
 .vchips::-webkit-scrollbar{display:none}
 .vchip{flex:none;min-height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;padding:0 16px;font:800 12px var(--body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,transform .15s;display:inline-flex;align-items:center;gap:8px}
 .vchip span{opacity:.6;font-weight:700}.vchip:hover{background:rgba(255,255,255,.14)}.vchip:active{transform:scale(.96)}
@@ -479,11 +482,11 @@ header{border-bottom:1px solid var(--line);margin-bottom:6px}
 .vz .vtrack{animation:vIn .8s cubic-bezier(.2,.7,.2,1) both}
 @keyframes vIn{from{opacity:0;transform:translateY(24px) scale(.96)}}
 .vempty{display:grid;place-items:center;font:800 22px var(--body)}
-.vfoot{position:relative;z-index:4;display:grid;grid-template-columns:1fr auto auto;align-items:end;gap:14px 28px;padding:10px clamp(16px,4vw,48px) calc(18px + env(safe-area-inset-bottom,0px))}
+.vfoot{position:relative;z-index:4;display:grid;grid-template-columns:1fr auto;align-items:end;gap:14px 28px;padding:10px clamp(16px,4vw,48px) calc(18px + env(safe-area-inset-bottom,0px))}
 .kick{font:800 11px var(--body);letter-spacing:.22em;text-transform:uppercase;opacity:.8}.kick b{font-weight:800;margin-left:6px}
 .vinfo h1,.czhead h1{margin:4px 0 0;font:700 clamp(34px,5.4vw,72px)/.95 "Fredoka","Nunito",sans-serif;text-transform:uppercase;letter-spacing:-.01em}
 .scr{margin:2px 0 0;font:400 clamp(26px,3.2vw,40px)/1.1 "Great Vibes",cursive}
-.vinfo .det{margin:6px 0 0;max-width:46ch;font:600 14px/1.4 var(--body);opacity:.85}
+.vinfo .det{margin:8px 0 0;max-width:56ch;font:600 14px/1.4 var(--body);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.vinfo .det b{font:700 20px "Fredoka",sans-serif}.vinfo .det span{opacity:.82}
 .vbuy{display:flex;align-items:center;gap:16px}
 .vprice{font:700 clamp(22px,2.6vw,34px) "Fredoka",sans-serif;white-space:nowrap}
 .vcta{min-height:52px;border:0;border-radius:999px;padding:0 26px;background:#fff;color:#2a1a24;font:800 16px var(--body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 24px rgba(20,8,16,.25);transition:transform .15s,box-shadow .2s}
@@ -493,15 +496,15 @@ header{border-bottom:1px solid var(--line);margin-bottom:6px}
 .varr button:hover{background:rgba(255,255,255,.18)}.varr button:active{transform:scale(.93)}.varr svg{width:22px;height:22px}
 .vswipe{display:none}
 @media (max-width:760px){
-  .vchips{justify-content:flex-start}
+  .vidx{display:none}.kidx{display:inline}.vchip{padding:0 12px;letter-spacing:.08em}
   .vslide{width:72vw;max-height:50svh}.vtrack{padding:0 14vw;gap:14px}
   .vword{top:40%}
   .vfoot{grid-template-columns:1fr;gap:10px}
-  .vbuy{justify-content:space-between}.vbuy .vcta{flex:1;max-width:260px}
+  .vbuy{justify-content:stretch}.vbuy .vcta{flex:1}
   .varr{display:none}
   .vswipe{display:flex;justify-self:center;order:-1;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(20,10,18,.35);font:800 11px var(--body);letter-spacing:.16em;text-transform:uppercase}
   .vswipe i{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7}
-  .vinfo .det{display:none}
+  .vinfo .det span{display:none}
 }
 @media (max-height:700px) and (max-width:760px){.vinfo .scr{display:none}.vslide{max-height:44svh}}
 /* menu */
@@ -513,12 +516,13 @@ header{border-bottom:1px solid var(--line);margin-bottom:6px}
 .vmenu .foot{padding:12px 0 0;justify-content:flex-start}.vmenu .fl{color:#2a1a24;text-shadow:none}
 /* personalizer */
 .cz .czph{display:none}
-body:has(.buybar:not([hidden])) .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:120}
-.cz{display:flow-root;min-height:100svh;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.cz .pbar{align-self:center}.cz .czbar{width:100%;box-sizing:border-box}
+body:has(.buybar:not([hidden])) .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:120}
+.cz{display:flow-root;min-height:100svh;display:flex;flex-direction:column}.cz .czgrid{flex:1;width:100%;box-sizing:border-box}
 .czbar{position:relative;z-index:4;display:flex;align-items:center;gap:10px;padding:14px clamp(16px,4vw,48px) 4px;max-width:1320px;margin:0 auto}
 .czback{flex:none;min-height:42px;display:inline-flex;align-items:center;gap:4px;padding:0 16px 0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:800 14px var(--body);cursor:pointer}
 .czback svg{width:18px;height:18px}.czback:hover{background:rgba(255,255,255,.14)}
-.ctabs{list-style:none;margin:0;padding:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.ctabs::-webkit-scrollbar{display:none}
+.ctabs{min-width:0;list-style:none;margin:0;padding:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.ctabs::-webkit-scrollbar{display:none}
 .ctabs button{min-height:42px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;padding:0 14px 0 6px;font:800 13px var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:background .2s}
 .ctabs .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);font-size:12px}
 .ctabs button.done .n{background:rgba(255,255,255,.9);color:#2a1a24}
@@ -528,20 +532,29 @@ body:has(.buybar:not([hidden])) .toast{bottom:calc(96px + env(safe-area-inset-bo
 .czhead h1{font-size:clamp(32px,4.4vw,60px)}
 .cz .pick{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:none;border-radius:24px}
 .cz .pick h3{text-shadow:none}.cz .hint{text-shadow:none}
-.czprev{position:sticky;top:84px;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;min-height:0;padding:0}
+.czprev{grid-template-columns:minmax(0,1fr);position:sticky;top:84px;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;min-height:0;padding:0}
 .czprev h2{font:400 clamp(30px,3.4vw,46px)/1 "Great Vibes",cursive;text-shadow:none}
 .czprev .collar2{width:100%;max-width:640px;filter:drop-shadow(0 24px 30px rgba(20,8,16,.35))}
-.cz .inspfab{bottom:calc(92px + env(safe-area-inset-bottom,0px));background:rgba(20,10,18,.6);box-shadow:none}
-.buybar{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(760px,calc(100% - 24px));box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 22px;border-radius:999px;
-  background:rgba(20,10,18,.62);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 14px 40px rgba(20,8,16,.35);color:#fff}
-.bbtot{display:grid;min-width:0}.bbtot small{font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cz .inspfab{bottom:calc(100px + env(safe-area-inset-bottom,0px));background:rgba(20,10,18,.6);box-shadow:none}
+.buybar{position:sticky;z-index:30;bottom:0;margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;
+  padding:14px max(clamp(16px,4vw,48px),calc((100% - 1320px) / 2 + 48px)) calc(14px + env(safe-area-inset-bottom,0px));
+  background:color-mix(in srgb,var(--t) 72%,rgba(20,10,18,.45));-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-top:1px solid rgba(255,255,255,.3)}
+.bbnav{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}.bbnav svg{width:22px;height:22px}.bbnav:hover{background:rgba(255,255,255,.15)}
+.czsum{justify-self:stretch;width:100%;max-width:520px;box-sizing:border-box;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;margin:0 auto 6px}
+.czsum summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;font:800 12px var(--body);letter-spacing:.14em;text-transform:uppercase}
+.czsum summary::-webkit-details-marker{display:none}.czsum summary b{font:700 18px "Fredoka",sans-serif;letter-spacing:0;display:flex;align-items:center;gap:8px}
+.czsum summary b::after{content:"";width:8px;height:8px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.czsum[open] summary b::after{transform:rotate(-135deg)}
+.czsum .ocard{background:none;box-shadow:none;color:#fff;padding:0 16px 10px;border-top:1px solid rgba(255,255,255,.25);border-radius:0}
+.czsum .ocard .ol{border-bottom-color:rgba(255,255,255,.2)}.czsum .ocard .otot{display:none}.czsum .ocard .ox{background:rgba(255,255,255,.2);color:#fff}
+.bbtot{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}.bbtot small{font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bbtot b{font:700 clamp(24px,3vw,32px)/1 "Fredoka",sans-serif}
 .bbact{display:flex;gap:8px;flex:none}
 .bbadd{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;position:relative}
 .bbadd svg{width:22px;height:22px}.bbadd span{position:absolute;right:8px;top:6px;font:800 14px var(--body)}.bbadd:disabled{opacity:.4}
 @media (max-width:860px){
-  .czgrid{grid-template-columns:1fr;gap:12px}
-  .czprev{position:relative;top:0;order:-1}.czprev .ocard{display:none}.czprev h2{font-size:30px}
+  .czgrid{grid-template-columns:minmax(0,1fr);gap:12px}.czsum summary{letter-spacing:.08em}
+  .czprev{position:relative;top:0;order:-1}.czprev h2{font-size:30px}
   .czhead h1{font-size:30px}.czhead .scr{display:none}
   .czbar{padding-top:10px}.czback span{display:none}.czback{padding:0 12px}
   .cz .opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cz .opt2{padding:6px;font-size:11px;gap:2px}.cz .opt2 b{font-size:12px;line-height:1.15}.cz .opt2 small{font-size:10px}.cz .opt2 .p{font-size:10.5px}
@@ -1198,23 +1211,35 @@ const ICO = {
   r: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 };
 const pbar = () => `<header class="pbar"><button type="button" class="pb-logo" data-go="hero" aria-label="Inicio"><img src="${esc(doggyLogo())}" alt="Sugar Doggy Pops"></button><span class="pb-sp"></span><button type="button" class="pb-ic" data-go="search" aria-label="Buscar">${ICO.search}</button><button type="button" class="pb-ic dk" data-go="menu" aria-label="Menú">${ICO.menu}</button><span class="pb-sep" aria-hidden="true"></span><button type="button" class="pb-ic bag" data-go="cart" aria-label="Canasta">${ICO.bag}<span class="n">${cartCount()}</span></button></header>`;
-let vzI = 0;
+let vzI = 0, vzCat = "collar";
+const VZ_CATS = [["collar", "Collares", "Collar"], ["llavero", "Llaveros", "Llavero"], ["matchy", "Matchy Duo", "Matchy Duo"]];
+const llBase = () => +(S.ajustes?.llavero?.base ?? 2);
+function vzSlides(cat = vzCat) {
+  const E = cEstilos();
+  if (cat === "llavero") {
+    const p = S.data.productos.find(x => x.armador === "llavero" && x.disponible !== false), g = S.data.colgadores.filter(inStock).sort(byOrden).find(x => itemImg(x));
+    return [{ nombre: "Llavero con nombre", word: "LLAVERO", det: p?.descripcion || "Tu nombre, DOG MOM o el de tu peludito.", precio: llBase(), tono: LL_TONO,
+      img: (homeCfgX().llaveroFotoId ? blob(homeCfgX().llaveroFotoId) : "") || (p ? prodImg(p) : "") || itemImg(g),
+      go: () => { ll.matchy = false; ll.marca = "doggy"; ll.step = 1; renderLlavero(); } }];
+  }
+  if (cat === "matchy") return E.map(e => ({ nombre: e.nombre, word: "MATCHY", det: "Su collar + tu llavero a juego, con los mismos colores", precio: (+e.base || 0) + llBase(), tono: tonoOf(e), img: slideImg(e),
+    go: () => { col.estilo = e.id; col.matchy = true; col.inspo = null; col.step = 1; renderCollar(); } }));
+  return E.map(e => ({ nombre: e.nombre, word: wordOf(e), det: e.detalle || "", precio: +e.base || 0, tono: tonoOf(e), img: slideImg(e),
+    go: () => { col.estilo = e.id; col.matchy = false; col.inspo = null; col.step = 1; renderCollar(); } }));
+}
+const two = n => String(n).padStart(2, "0");
 function renderHero() {
   view = "hero";
-  const E = cEstilos(); vzI = Math.min(vzI, Math.max(0, E.length - 1));
-  const e = E[vzI], pr = promoCfg();
-  const chips = [`<button type="button" class="vchip on" aria-pressed="true">Collares <span>${E.length}</span></button>`,
-    `<button type="button" class="vchip" data-go="matchy">Matchy</button>`, `<button type="button" class="vchip" data-go="llavero">Llavero</button>`,
-    inspList().length ? `<button type="button" class="vchip" data-go="inspall">Inspiración <span>${inspList().length}</span></button>` : "",
-    `<button type="button" class="vchip" data-go="shop">Sugar Club</button>`,
-    pr.activo !== false ? `<button type="button" class="vchip promo" data-go="temporada">${pr.gorro ? HAT : ""}${esc(pr.texto)}</button>` : ""].join("");
-  $("#hp").innerHTML = `<section class="vz" id="vz" style="--t:${esc(tonoOf(e))}">${pbar()}
-    <nav class="vchips" aria-label="Productos">${chips}</nav>
-    <div class="vword" id="vzWord" aria-hidden="true">${esc(wordOf(e))}</div>
-    ${E.length ? `<div class="vtrack" id="vzTrack" aria-label="Tipos de collar">${E.map((x, i) => { const u = slideImg(x); return `<button type="button" class="vslide ${i === vzI ? "on" : ""}" data-vz="${i}" aria-label="${esc(x.nombre)}: personalizar">${u ? `<img src="${esc(u)}" alt="" ${i > 1 ? 'loading="lazy"' : ""}>` : `<span class="vph">🐾</span>`}</button>`; }).join("")}</div>` : `<div class="vempty">Pronto ✨</div>`}
-    ${e ? `<div class="vfoot"><div class="vinfo"><span class="kick">Collar <b id="vzIdx">${String(vzI + 1).padStart(2, "0")} / ${String(E.length).padStart(2, "0")}</b></span><h1 id="vzName">${esc(e.nombre)}</h1><p class="scr">Hecho a mano para tu peludito</p><p class="det" id="vzDet">${esc(e.detalle || "")}</p></div>
-      <div class="vbuy"><span class="vprice" id="vzPrice">desde ${money(e.base)}</span><button type="button" class="vcta" data-go="vzgo">Personalizar <span aria-hidden="true">→</span></button></div>
-      ${E.length > 1 ? `<div class="varr"><button type="button" data-vzs="-1" aria-label="Anterior">${ICO.l}</button><button type="button" data-vzs="1" aria-label="Siguiente">${ICO.r}</button></div><div class="vswipe" aria-hidden="true"><i></i>Desliza para ver más<span>→</span></div>` : ""}</div>` : ""}
+  const L = vzSlides(); vzI = Math.min(vzI, Math.max(0, L.length - 1));
+  const e = L[vzI], lab = VZ_CATS.find(c => c[0] === vzCat)[2], idx = `${two(vzI + 1)} / ${two(L.length)}`;
+  const chips = VZ_CATS.map(([k, n]) => `<button type="button" class="vchip ${k === vzCat ? "on" : ""}" data-vcat="${k}" aria-pressed="${k === vzCat}">${n} <span>${vzSlides(k).length}</span></button>`).join("");
+  $("#hp").innerHTML = `<section class="vz" id="vz" style="--t:${esc(e?.tono || TONOS[0])}">${pbar()}
+    <div class="vtop"><nav class="vchips" aria-label="Productos">${chips}</nav><span class="vidx">${idx}</span></div>
+    <div class="vword" id="vzWord" aria-hidden="true">${esc(e?.word || "")}</div>
+    ${L.length ? `<div class="vtrack" id="vzTrack" aria-label="${esc(lab)}">${L.map((x, i) => `<button type="button" class="vslide ${i === vzI ? "on" : ""}" data-vz="${i}" aria-label="${esc(x.nombre)}: personalizar">${x.img ? `<img src="${esc(x.img)}" alt="" ${i > 1 ? 'loading="lazy"' : ""}>` : `<span class="vph">🐾</span>`}</button>`).join("")}</div>` : `<div class="vempty">Pronto ✨</div>`}
+    ${e ? `<div class="vfoot"><div class="vinfo"><span class="kick">${esc(lab)} <b class="kidx">${idx}</b></span><h1 id="vzName">${esc(e.nombre)}</h1><p class="scr">Hecho a mano para tu peludito</p><p class="det"><b id="vzPrice">desde ${money(e.precio)}</b><span id="vzDet">${esc(e.det)}</span></p></div>
+      <div class="vbuy">${L.length > 1 ? `<div class="varr"><button type="button" data-vzs="-1" aria-label="Anterior">${ICO.l}</button><button type="button" data-vzs="1" aria-label="Siguiente">${ICO.r}</button></div>` : ""}<button type="button" class="vcta" data-go="vzgo">Personalizar <span aria-hidden="true">›</span></button></div>
+      ${L.length > 1 ? `<div class="vswipe" aria-hidden="true"><i></i>Desliza para ver más<span>→</span></div>` : ""}</div>` : ""}
   </section>${closeBtn}`;
   const tr = $("#vzTrack"); if (!tr) return;
   requestAnimationFrame(() => { const el = tr.children[vzI]; if (el) tr.scrollLeft = el.offsetLeft - (tr.clientWidth - el.offsetWidth) / 2; });
@@ -1223,21 +1248,25 @@ function renderHero() {
 function vzSync(tr) {
   const c = tr.scrollLeft + tr.clientWidth / 2; let best = 0, bd = 1e9;
   [...tr.children].forEach((el, i) => { const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - c); if (d < bd) { bd = d; best = i; } });
-  if (best === vzI) return; vzI = best; const E = cEstilos(), e = E[vzI]; if (!e) return;
+  if (best === vzI) return; vzI = best; const L = vzSlides(), e = L[vzI]; if (!e) return;
   [...tr.children].forEach((el, i) => el.classList.toggle("on", i === vzI));
-  $("#vz").style.setProperty("--t", tonoOf(e));
-  const w = $("#vzWord"); w.textContent = wordOf(e); w.classList.remove("in"); void w.offsetWidth; w.classList.add("in");
-  $("#vzName").textContent = e.nombre; $("#vzDet").textContent = e.detalle || ""; $("#vzPrice").textContent = "desde " + money(e.base);
-  $("#vzIdx").textContent = `${String(vzI + 1).padStart(2, "0")} / ${String(E.length).padStart(2, "0")}`;
+  $("#vz").style.setProperty("--t", e.tono);
+  const w = $("#vzWord"); if (w.textContent !== e.word) { w.textContent = e.word; w.classList.remove("in"); void w.offsetWidth; w.classList.add("in"); }
+  $("#vzName").textContent = e.nombre; $("#vzDet").textContent = e.det; $("#vzPrice").textContent = "desde " + money(e.precio);
+  $("#hp").querySelectorAll(".vidx,.kidx").forEach(x => x.textContent = `${two(vzI + 1)} / ${two(L.length)}`);
 }
 function vzGo(i) { const tr = $("#vzTrack"); if (!tr) return; const el = tr.children[i]; if (el) tr.scrollTo({ left: el.offsetLeft - (tr.clientWidth - el.offsetWidth) / 2, behavior: "smooth" }); }
-function vzOpen(i) { const e = cEstilos()[i]; if (!e) return; col.estilo = e.id; col.matchy = false; col.inspo = null; col.step = 1; renderCollar(); $("#hp").scrollTo({ top: 0 }); }
+function vzOpen(i) { const x = vzSlides()[i]; if (!x) return; x.go(); $("#hp").scrollTo({ top: 0 }); }
+function vzShow(cat) { $("#hpMenu")?.remove(); if (cat !== vzCat) { vzCat = cat; vzI = 0; } renderHero(); $("#hp").scrollTo({ top: 0 }); }
+/* compact order summary, transparent box above the preview */
+let sumOpen = null;
+const czSum = (L, total) => `<details class="czsum" ${(sumOpen ?? innerWidth > 860) ? "open" : ""}><summary><span>Tu pedido · ${L.length} ${L.length === 1 ? "cosa" : "cosas"}</span><b>${money(total)}</b></summary>${orderCard(L, total)}</details>`;
 function openMenu() {
   let o = $("#hpMenu"); if (!o) { o = document.createElement("div"); o.id = "hpMenu"; o.className = "srch vmenu"; $("#hp").appendChild(o); }
-  const pr = promoCfg(), it = (go, t, s) => `<button type="button" class="vm-it" data-go="${go}"><b>${t}</b>${s ? `<small>${s}</small>` : ""}<span aria-hidden="true">→</span></button>`;
+  const pr = promoCfg(), it = (attr, t, sub) => `<button type="button" class="vm-it" ${attr}><b>${t}</b>${sub ? `<small>${sub}</small>` : ""}<span aria-hidden="true">→</span></button>`;
   o.innerHTML = `<div class="box" role="dialog" aria-label="Menú"><div class="vm-h"><b>Sugar</b><button type="button" class="pb-ic" data-go="closemenu" aria-label="Cerrar">✕</button></div>
-    <p class="vm-g">Doggy Pops</p>${it("collar", "Arma su collar", "Elige tipo, nombre y charms")}${it("matchy", "Matchy", "Su collar + tu llavero a juego")}${it("llavero", "Arma tu llavero", "")}${inspList().length ? it("inspall", "Inspiración", "Collares reales que ya hicimos") : ""}
-    <p class="vm-g">Sugar Club</p>${it("shop", "Tienda Sugar Club", "Bag charms, aretes, collares y más")}${pr.activo !== false ? it("temporada", esc(pr.texto), "") : ""}
+    <p class="vm-g">Personaliza</p>${it('data-vcat="collar"', "Collares", "Letras, trenzado con placa o con dije")}${it('data-vcat="llavero"', "Llaveros", "Con tu nombre o el de tu peludito")}${it('data-vcat="matchy"', "Matchy Duo", "Su collar + tu llavero a juego")}
+    <p class="vm-g">Descubre</p>${inspList().length ? it('data-go="inspall"', "Inspiración", "Collares reales que ya hicimos") : ""}${it('data-go="shop"', "Tienda Sugar Club", "Bag charms, aretes, collares y más")}${pr.activo !== false ? it('data-go="temporada"', esc(pr.texto), "") : ""}
     ${footer()}</div>`;
 }
 
@@ -1405,7 +1434,7 @@ function creaSummary() { const ch = creaCharms(); return crea.sel.map(id => ch.f
 
 /* ---------- Doggy “Arma su collar”: step by step, all options from the Arma collar tab ---------- */
 const col = { step: 1, estilo: null, talla: "M", cordones: [], nombre: "", charms: [], placa: null, numero: "", llavero: false, palabra: "DOG MOM", regalo: null, matchy: null, humano: "", cuentas: [], cq: {}, pos: {}, colores: [], sub3: "cuenta", grp: {} };
-const COL_STEPS = ["Collar", "Nombre", "Charms", "Extras", "Resumen"];
+const COL_STEPS = ["Talla", "Color", "Nombre", "Cuentitas", "Pedido"];
 const cEstilos = () => live(S.data.estilos).sort((a, b) => (a.orden || 0) - (b.orden || 0));
 const cEstilo = () => cEstilos().find(e => e.id === col.estilo) || cEstilos()[0];
 const kindOf = e => !e ? "letras" : (e.id === "dije" || e.maxLetras === 1) ? "dije" : /placa/i.test(e.id + " " + e.nombre) ? "placa" : "letras";
@@ -1529,11 +1558,10 @@ function colPreview() {
   const photo = col.step === 1 && e && itemImg(e);
   const chs = col.charms.map(id => S.data.charms.find(x => x.id === id)).filter(Boolean);
   const pl = S.data.placas.find(x => x.id === col.placa);
-  return `${insp}<h2>${esc(name || "Su collar")}</h2>
+  return `${col.step < 5 ? czSum(colLines(), colTotal()) : ""}${insp}<h2>${esc(name || "Su collar")}</h2>
     ${photo ? `<img class="czph" src="${esc(photo)}" alt="${esc(e.nombre)}" style="max-width:100%;max-height:34svh;width:auto;object-fit:contain;border-radius:16px">` : ""}
     <div class="collar2" id="collarBox">${cordSvg(k)}${collarParts(k, name, pl)}
-    </div>${col.charms.length || cqPieces() ? `<p class="hint" style="margin:-4px 0 0">✋ Arrastra los charms y cuentitas para moverlos${Object.keys(col.pos).length ? ` · <button type="button" class="linkb" data-go="posReset">ordenar solos</button>` : ""}</p>` : ""}
-    ${orderCard(colLines(), colTotal())}`;
+    </div>${col.charms.length || cqPieces() ? `<p class="hint" style="margin:-4px 0 0">✋ Arrastra los charms y cuentitas para moverlos${Object.keys(col.pos).length ? ` · <button type="button" class="linkb" data-go="posReset">ordenar solos</button>` : ""}</p>` : ""}`;
 }
 /* plates come in 3 kinds: transparent, silver, or a color */
 const PLACA_HEX = { roja: "#E3262B", azul: "#1E3FA8", fucsia: "#EC2F96", naranja: "#F59E0B", morada: "#8E2DB5", verde: "#16A34A", rosada: "#F7A6C6", celeste: "#22A7D0", blanca: "#ECEEF1", negra: "#1B1B1F" };
@@ -1557,16 +1585,15 @@ function boneSvg(fill, text) {
 }
 function colPanel() {
   const e = cEstilo(), k = kindOf(e), A = S.ajustes || {};
-  if (col.step === 1) return `<h3>Tipo de collar</h3><div class="opts">${cEstilos().map(x => `<button type="button" class="opt2" data-cset="estilo" data-v="${esc(x.id)}" aria-pressed="${x === e}">${itemImg(x) ? `<span class="ph cov"><img src="${esc(itemImg(x))}" alt="" loading="lazy" style="object-position:${posOf(x)}"></span>` : ""}<b>${esc(x.nombre)}</b>${x.detalle ? `<small>${esc(x.detalle)}</small>` : ""}<span class="p">desde ${money(x.base)}${x.porLetra ? ` + ${money(x.porLetra)}/letra` : ""}</span>${minTxt(x) ? `<small>${esc(minTxt(x))}</small>` : ""}</button>`).join("") || `<div class="emptyg">Crea los tipos en Arma collar → Tipos.</div>`}</div>
-    <h3>Talla</h3><div class="opts">${cTallas().map(t => `<button type="button" class="opt2" data-cset="talla" data-v="${esc(t.id)}" aria-pressed="${t.id === col.talla}"><b>${esc(t.id)}</b>${t.cm ? `<small>${esc(t.cm)}</small>` : ""}${t.ejemplos ? `<small>${esc(t.ejemplos)}</small>` : ""}</button>`).join("")}</div>
-    <p class="hint" style="text-align:left">¿No sabes su talla? Mide su cuello con un hilo y suma 2 dedos.${e?.tallaL != null ? ` Talla L de este collar: ${money(e.tallaL)}.` : ""}</p>
-    <h3>Cuerda${maxCords() > 1 ? ` · hasta ${maxCords()}` : ""}</h3>${["Liso", "Mezclado"].map(tp => { const L = cCords().filter(c => (c.tipo || "Liso") === tp); return L.length ? `<p class="hint" style="text-align:left;margin:0">${tp === "Liso" ? "Colores enteros" : "Mezclados"} · ${L.length}</p><div class="swg">${L.map(c => `<button type="button" class="swc" data-ctog="cordones" data-v="${esc(c.id)}" aria-pressed="${col.cordones.includes(c.id)}" title="${esc(c.nombre)}" aria-label="${esc(c.nombre)}" style="background:${swBg(c)}">${itemImg(c) ? `<img src="${esc(itemImg(c))}" alt="" loading="lazy" style="object-position:${posOf(c)}">` : ""}</button>`).join("")}</div>` : (tp === "Mezclado" ? `<p class="hint" style="text-align:left;margin:0">Mezclados · pronto</p>` : ""); }).join("")}
+  if (col.step === 1) return `<h3>Talla</h3><div class="opts">${cTallas().map(t => `<button type="button" class="opt2" data-cset="talla" data-v="${esc(t.id)}" aria-pressed="${t.id === col.talla}"><b>${esc(t.id)}</b>${t.cm ? `<small>${esc(t.cm)}</small>` : ""}${t.ejemplos ? `<small>${esc(t.ejemplos)}</small>` : ""}</button>`).join("")}</div>
+    <p class="hint" style="text-align:left">¿No sabes su talla? Mide su cuello con un hilo y suma 2 dedos.${e?.tallaL != null ? ` Talla L de este collar: ${money(e.tallaL)}.` : ""}</p>`;
+  if (col.step === 2) return `<h3>Color del collar${maxCords() > 1 ? ` · hasta ${maxCords()}` : ""}</h3>${["Liso", "Mezclado"].map(tp => { const L = cCords().filter(c => (c.tipo || "Liso") === tp); return L.length ? `<p class="hint" style="text-align:left;margin:0">${tp === "Liso" ? "Colores enteros" : "Mezclados"} · ${L.length}</p><div class="swg">${L.map(c => `<button type="button" class="swc" data-ctog="cordones" data-v="${esc(c.id)}" aria-pressed="${col.cordones.includes(c.id)}" title="${esc(c.nombre)}" aria-label="${esc(c.nombre)}" style="background:${swBg(c)}">${itemImg(c) ? `<img src="${esc(itemImg(c))}" alt="" loading="lazy" style="object-position:${posOf(c)}">` : ""}</button>`).join("")}</div>` : (tp === "Mezclado" ? `<p class="hint" style="text-align:left;margin:0">Mezclados · pronto</p>` : ""); }).join("")}
     <p class="hint" style="text-align:left">Elegiste: <b>${esc(col.cordones.map(id => S.data.cordones.find(c => c.id === id)?.nombre).filter(Boolean).join(" + ") || "—")}</b></p>${k === "placa" ? placaPicker() : ""}`;
-  if (col.step === 2) return `<h3>${k === "dije" ? "Su inicial" : "Nombre de tu peludito"}</h3><input class="inpt" id="colName" maxlength="${k === "dije" ? 1 : e?.maxLetras || 10}" autocomplete="off" value="${esc(col.nombre)}" aria-label="Nombre">
+  if (col.step === 3) return `<h3>${k === "dije" ? "Su inicial" : "Nombre de tu peludito"}</h3><input class="inpt" id="colName" maxlength="${k === "dije" ? 1 : e?.maxLetras || 10}" autocomplete="off" value="${esc(col.nombre)}" aria-label="Nombre">
     <p class="hint" style="text-align:left">${k === "letras" && e?.porLetra ? `Cada letra suma ${money(e.porLetra)}. Hasta ${e.maxLetras || 10} letras.` : k === "placa" ? "Va grabado en la placa." : "El dije lleva una letra."}</p>
     <h3>Colores que te gustan · hasta 3</h3><p class="hint" style="text-align:left;margin:0">Para las letras y cuentitas. Hacemos lo más parecido con lo que tenemos.</p>
     <div class="palg">${PALETA.map(([n, v]) => `<button type="button" class="palc" data-pcol="${esc(n)}" aria-pressed="${col.colores.includes(n)}"><i style="background:${v}"></i>${esc(n)}</button>`).join("")}</div>`;
-  if (col.step === 3) {
+  if (col.step === 4) {
     const f = col.sub3, all = cCharms().filter(c => formaDe(c) === f), sel = f === "cuenta" ? Object.keys(col.cq).filter(k => col.cq[k] > 0) : col.charms, max = f === "cuenta" ? maxCuent() : maxColg();
     const groups = [...new Set(all.map(c => c.grupo?.trim() || "Clásicos"))];
     const tabs = [...(all.some(c => c.popular) ? [["__pop", "⭐ Más usados"]] : []), ...groups.map(g => [g, g]), ["__all", "Todos"]];
@@ -1578,12 +1605,10 @@ function colPanel() {
     <div class="opts">${f === "cuenta" ? list.map(c => { const n = col.cq[c.id] || 0; return `<div class="opt2 cuq" aria-pressed="${n > 0}"><span class="ph"><img src="${esc(itemImg(c))}" alt="" loading="lazy"></span><b>${esc(c.nombre)}</b><span class="p">${money(c.precio)} c/u · par ${money(2 * (+c.precio || 0))}</span><span class="qty"><button type="button" data-cq="${esc(c.id)}" data-d="-1" ${n ? "" : "disabled"} aria-label="Quitar un par">−</button><b>${n} par${n === 1 ? "" : "es"}</b><button type="button" data-cq="${esc(c.id)}" data-d="1" aria-label="Agregar un par">+</button></span></div>`; }).join("") : list.map(c => `<button type="button" class="opt2" data-ctog="${f === "cuenta" ? "cuentas" : "charms"}" data-v="${esc(c.id)}" aria-pressed="${sel.includes(c.id)}"><span class="ph${f === "cuenta" ? " sm" : ""}">${itemImg(c) ? `<img src="${esc(itemImg(c))}" alt="" loading="lazy">` : iconSvg(c.icono)}</span><b>${esc(c.nombre)}</b><span class="p">${money(c.precio)}</span></button>`).join("")}</div>` : `<div class="emptyg">${f === "cuenta" ? "Pronto habrá cuentitas ✨" : "Pronto ✨"}</div>`}
     ${f === "cuenta" ? `<div class="row2"><button type="button" class="btnp" data-sub3="colgante">Seguir con los colgantes →</button></div>` : ""}`;
   }
-  if (col.step === 4) { return `${col.matchy ? `<div class="warnbox" style="background:#FDE2EE;border-color:#F7B6D2;color:#8A1C4E">💞 Es un Matchy: al terminar su collar armas tu llavero a juego.</div>` : ""}
-    <p class="hint" style="text-align:left">El cierre lo elegimos nosotras para que combine con tus colores.</p>${col.matchy ? "" : `<p class="hint" style="text-align:left">💞 ¿Quieres tu llavero a juego? Ármalo como <button type="button" class="linkb" data-go="matchy">Matchy</button>.</p>`}`; }
   const gifts = giftOpts();
   return `${gifts.length ? `<h3>🎁 Elige tu regalo de promo</h3><p class="hint" style="text-align:left">Con tu collar te llevas uno de estos gratis:</p><div class="opts">${gifts.map(o => `<button type="button" class="opt2" data-gift="${esc(o.key)}" aria-pressed="${o.key === col.regalo}">${o.img ? `<span class="ph"><img src="${esc(o.img)}" alt="" loading="lazy"></span>` : `<span class="ph" style="font-size:34px">🎁</span>`}<b>${esc(o.nombre)}</b>${o.desc ? `<small>${esc(o.desc)}</small>` : ""}<span class="p">$0 · Gratis</span></button>`).join("")}</div>` : ""}${colFaltan().length ? `<div class="warnbox">Para este collar falta: <b>${esc(colFaltan().join(" · "))}</b></div>` : ""}<h3>Tu pedido</h3>${orderCard(colLines(), colTotal())}
     <p class="hint" style="text-align:left">Cuerda: ${esc(col.cordones.map(id => S.data.cordones.find(c => c.id === id)?.nombre).filter(Boolean).join(" + ") || "—")}</p>
-    <p class="hint" style="text-align:left">${FOTO_NOTE}</p>
+    <p class="hint" style="text-align:left">El cierre lo elegimos nosotras para que combine con tus colores. ${FOTO_NOTE}</p>
     `;
 }
 /* what the chosen collar still needs before it can be ordered (set per type in Arma collar → Precios) */
@@ -1636,14 +1661,13 @@ function llPreview() {
   const chs = ll.charms.map(id => S.data.charms.find(x => x.id === id)).filter(Boolean);
   const title = [llWord(0), llWord(1)].filter(Boolean).join(" · ");
   const mx = ll.matchy ? `<div class="mxc"><small>Su collar</small><div class="collar2 mini">${cordSvg(kindOf(cEstilo()))}${collarParts(kindOf(cEstilo()), nombreUsado(), S.data.placas.find(x => x.id === col.placa))}</div></div>` : "";
-  return `${mx}<h2>${esc(title || "Tu llavero")}</h2>
+  return `${ll.step < 5 ? czSum(llLines(), llTotal()) : ""}${mx}<h2>${esc(title || "Tu llavero")}</h2>
     <div class="llv">
       <div class="lg2">${g && itemImg(g) ? `<img src="${esc(itemImg(g))}" alt="${esc(g.nombre)}">` : `<span class="ring"></span>`}</div>
       <div class="loop" style="--c1:${cs[0]}"></div>
       <div class="tiras" id="llTiras" style="--len:${len}px">${tira(0)}${tira(1)}${chs.map((c, i) => { const p = ll.cpos[c.id] || { t: i % 2, f: Math.min(.95, .55 + Math.floor(i / 2) * .2) }; return `<span class="lch ${p.t ? "r" : "l"}" data-lk="${esc(c.id)}" style="top:${(p.f * 100).toFixed(1)}%">${itemImg(c) ? `<img src="${esc(itemImg(c))}" alt="${esc(c.nombre)}" draggable="false">` : iconSvg(c.icono)}</span>`; }).join("")}</div>
       ${chs.length ? `<p class="hint" style="margin:0">✋ Arrastra los charms a cualquier parte del hilo</p>` : ""}
-    </div>
-    ${orderCard(llLines(), llTotal())}`;
+    </div>`;
 }
 function llCuentas(i) {
   const all = cCharms().filter(c => formaDe(c) === "cuenta");
@@ -1674,10 +1698,9 @@ function llPanel() {
   }
   if (ll.matchy) return `<h3>💞 Tu Matchy</h3><p class="hint" style="text-align:left;margin:0">Su collar</p>${orderCard(colLines(), colTotal())}<p class="hint" style="text-align:left;margin:0">Tu llavero</p>${orderCard(llLines(), llTotal())}<div class="ocard"><div class="ol otot"><span></span><span class="ot">Total Matchy</span><b>${money(colTotal() + llTotal())}</b><span class="ox0"></span></div></div>
     <p class="hint" style="text-align:left">${FOTO_NOTE}</p>
-    <div class="row2"><button type="button" class="btnp" data-go="llAdd">Agregar a la canasta</button><button type="button" class="btnp wa" data-go="llWa">Hacer mi pedido</button></div><button type="button" class="linkb" data-go="backCol">‹ Volver a su collar</button>`;
+    <button type="button" class="linkb" data-go="backCol">‹ Volver a su collar</button>`;
   return `<h3>Tu llavero</h3>${orderCard(llLines(), llTotal())}
-    <p class="hint" style="text-align:left">${FOTO_NOTE}</p>
-    <div class="row2"><button type="button" class="btnp" data-go="llAdd">Agregar a la canasta</button><button type="button" class="btnp wa" data-go="llWa">Hacer mi pedido</button></div>`;
+    <p class="hint" style="text-align:left">${FOTO_NOTE}</p>`;
 }
 function llOrder() {
   const g = S.data.colgadores.find(x => x.id === ll.colg);
@@ -1689,16 +1712,29 @@ function renderLlavero() {
   view = "llavero"; shopBrand = ll.marca;
   const G = llColgs(); if (!G.some(g => g.id === ll.colg)) ll.colg = G[0]?.id || null;
   const CC = cCords(); if (!CC.some(c => c.id === ll.cordon)) ll.cordon = CC[0]?.id || null;
-  $("#hp").innerHTML = `<section class="shop bldv" ${heroBg()}>${topBar(ll.marca, ll.matchy ? "Matchy 💞 · 2. tu llavero" : "Arma tu llavero", ll.marca === "doggy" ? "doggy" : "shop")}${bubbles(ll.marca, "make")}
-    <div class="bld">
-      <div class="prev gl" id="llPrev" aria-live="polite">${llPreview()}</div>
-      <div class="pick gl"><ol class="stepper">${LL_STEPS.map((t, i) => `<li class="${ll.step === i + 1 ? "now" : ll.step > i + 1 ? "done" : ""}"><button type="button" data-llst="${i + 1}" ${ll.step === i + 1 ? 'aria-current="step"' : ""}><span class="dot">${ll.step > i + 1 ? "✓" : i + 1}</span><span class="lb">${t}</span></button></li>`).join("")}</ol>
-        <div style="display:grid;gap:12px">${llPanel()}</div>
-        ${ll.step < 5 ? `<div class="row2"><button type="button" class="btnp" data-llst="${ll.step + 1}">Siguiente →</button></div>` : ""}
+  $("#hp").innerHTML = `<section class="cz" style="--t:${esc(ll.matchy ? tonoOf(cEstilo()) : LL_TONO)}">${pbar()}
+    <div class="czbar"><button type="button" class="czback" data-go="${ll.matchy ? "backCol" : "vzback"}">${ICO.l}<span>Volver</span></button>
+      <ol class="ctabs" aria-label="Pasos">${LL_STEPS.map((t, i) => `<li><button type="button" data-llst="${i + 1}" class="${ll.step === i + 1 ? "now" : ll.step > i + 1 ? "done" : ""}" ${ll.step === i + 1 ? 'aria-current="step"' : ""}><span class="n">${ll.step > i + 1 ? "✓" : i + 1}</span>${t}</button></li>`).join("")}</ol></div>
+    <div class="czgrid">
+      <div class="czside">
+        <div class="czhead"><span class="kick">${ll.matchy ? "Matchy Duo · 2. tu llavero" : "Llavero Doggy Pops"}</span><h1>${ll.matchy ? "Tu llavero" : "Llavero con nombre"}</h1><p class="scr" id="llScr">${esc(llScr())}</p></div>
+        <div class="pick">${llPanel()}</div>
       </div>
-    </div>${inspBtn()}<div class="minibar gl"><span id="llMini">Total ${money(llTotal())}</span><button type="button" data-go="top">Ver tu llavero ↑</button></div>${footer()}</section>${closeBtn}`;
+      <div class="prev czprev" id="llPrev" aria-live="polite">${llPreview()}</div>
+    </div>${inspBtn()}
+    <div class="buybar" id="llBuy">${llBuy()}</div>
+  </section>${closeBtn}`;
+  $("#hp .ctabs .now")?.scrollIntoView({ block: "nearest", inline: "center" });
 }
-const llRefresh = () => { const p = $("#llPrev"); if (p) p.innerHTML = llPreview(); const m = $("#llMini"); if (m) m.textContent = "Total " + money(llTotal()); };
+const LL_TONO = "#E2782F";
+const llScr = () => { const w = [llWord(0), llWord(1)].filter(Boolean).join(" "); return w ? w.charAt(0) + w.slice(1).toLowerCase() : "hecho a mano"; };
+function llBuy() {
+  const last = ll.step >= 5, tot = ll.matchy ? colTotal() + llTotal() : llTotal();
+  const main = !last ? `<button type="button" class="vcta" data-llst="${ll.step + 1}">Siguiente <span aria-hidden="true">→</span></button>`
+    : `<button type="button" class="bbadd" data-go="llAdd" aria-label="Agregar a la canasta">${ICO.bag}<span>+</span></button><button type="button" class="vcta wa" data-go="llWa">Pedir por WhatsApp</button>`;
+  return `<div class="bbtot"><small>${ll.matchy ? "Total Matchy Duo" : "Total"}</small><b id="llMini">${money(tot)}</b></div><div class="bbact">${ll.step > 1 ? `<button type="button" class="bbnav" data-llst="${ll.step - 1}" aria-label="Paso anterior">${ICO.l}</button>` : ""}${main}</div>`;
+}
+const llRefresh = () => { const p = $("#llPrev"); if (p) p.innerHTML = llPreview(); const b = $("#llBuy"); if (b) b.innerHTML = llBuy(); const sc = $("#llScr"); if (sc) sc.textContent = llScr(); };
 const keepY = fn => { const y = $("#hp").scrollTop; fn(); $("#hp").scrollTop = y; };
 function renderCollar() {
   view = "collar"; shopBrand = "doggy";
@@ -1708,11 +1744,11 @@ function renderCollar() {
   const pls = cPlacas(); if (!pls.some(p => p.id === col.placa)) col.placa = pls[0]?.id || null;
   const e = cEstilo();
   $("#hp").innerHTML = `<section class="cz" style="--t:${esc(tonoOf(e))}">${pbar()}
-    <div class="czbar"><button type="button" class="czback" data-go="hero">${ICO.l}<span>Volver</span></button>
+    <div class="czbar"><button type="button" class="czback" data-go="vzback">${ICO.l}<span>Volver</span></button>
       <ol class="ctabs" aria-label="Pasos">${COL_STEPS.map((t, i) => `<li><button type="button" data-cst="${i + 1}" class="${col.step === i + 1 ? "now" : col.step > i + 1 ? "done" : ""}" ${col.step === i + 1 ? 'aria-current="step"' : ""}><span class="n">${col.step > i + 1 ? "✓" : i + 1}</span>${t}</button></li>`).join("")}</ol></div>
     <div class="czgrid">
       <div class="czside">
-        <div class="czhead"><span class="kick">${col.matchy ? "Matchy 💞 · 1. su collar" : "Collar Doggy Pops"}</span><h1>${esc(e?.nombre || "Su collar")}</h1><p class="scr" id="czScr">${esc(nombreUsado() ? "para " + nombreUsado().charAt(0) + nombreUsado().slice(1).toLowerCase() : "hecho a mano")}</p></div>
+        <div class="czhead"><span class="kick">${col.matchy ? "Matchy Duo · 1. su collar" : "Collar Doggy Pops"}</span><h1>${esc(e?.nombre || "Su collar")}</h1><p class="scr" id="czScr">${esc(nombreUsado() ? "para " + nombreUsado().charAt(0) + nombreUsado().slice(1).toLowerCase() : "hecho a mano")}</p></div>
         <div class="pick" id="colPanel">${colPanel()}</div>
       </div>
       <div class="prev czprev" id="colPrev" aria-live="polite">${colPreview()}</div>
@@ -1726,7 +1762,7 @@ function czBuy() {
   const main = !last ? `<button type="button" class="vcta" data-cst="${col.step + 1}">Siguiente <span aria-hidden="true">→</span></button>`
     : col.matchy ? `<button type="button" class="vcta" data-go="toLl" ${dis}>Arma tu llavero <span aria-hidden="true">→</span></button>`
     : `<button type="button" class="bbadd" data-go="colAdd" ${dis} aria-label="Agregar a la canasta">${ICO.bag}<span>+</span></button><button type="button" class="vcta wa" data-go="colWa" ${dis}>Pedir por WhatsApp</button>`;
-  return `<div class="bbtot"><small>${last && F.length ? "Falta: " + esc(F.join(" · ")) : "Total"}</small><b id="colMini">${money(colTotal())}</b></div><div class="bbact">${main}</div>`;
+  return `<div class="bbtot"><small>${last && F.length ? "Falta: " + esc(F.join(" · ")) : col.matchy ? "Su collar" : "Total"}</small><b id="colMini">${money(colTotal())}</b></div><div class="bbact">${col.step > 1 ? `<button type="button" class="bbnav" data-cst="${col.step - 1}" aria-label="Paso anterior">${ICO.l}</button>` : ""}${main}</div>`;
 }
 const colRefresh = () => { const p = $("#colPrev"); if (p) p.innerHTML = colPreview(); const b = $("#czBuy"); if (b) b.innerHTML = czBuy(); const sc = $("#czScr"); if (sc) { const n = nombreUsado(); sc.textContent = n ? "para " + n.charAt(0) + n.slice(1).toLowerCase() : "hecho a mano"; } };
 
@@ -1746,6 +1782,7 @@ $("#hp").addEventListener("pointermove", e => {
 });
 const endDrag = () => { if (!drag) return; if (drag.a != null) { col.pos[drag.el.dataset.dk] = drag.a; col.lastDrag = drag.el.dataset.dk; } drag.el.classList.remove("dragging"); drag = null; colRefresh(); };
 $("#hp").addEventListener("pointerup", endDrag); $("#hp").addEventListener("pointercancel", endDrag);
+$("#hp").addEventListener("toggle", e => { if (e.target.classList?.contains("czsum")) sumOpen = e.target.open; }, true);
 $("#hp").addEventListener("submit", e => { if (e.target.id === "ckForm") { e.preventDefault(); submitCheckout(); } });
 $("#hp").addEventListener("input", e => {
   const t = e.target;
@@ -1757,10 +1794,11 @@ $("#hp").addEventListener("input", e => {
   if (t.id === "colPal") { t.value = t.value.toUpperCase(); col.palabra = t.value; colRefresh(); }
 });
 $("#hp").addEventListener("click", e => {
-  const t = e.target.closest("[data-vz],[data-vzs],[data-go],[data-cat],[data-prod],[data-add],[data-q],[data-step],[data-wa1],[data-hit],[data-pf],[data-sub3],[data-grp],[data-insp],[data-inspgo],[data-rmline],[data-cq],[data-pcol],[data-llst],[data-llset],[data-llmore],[data-llcord],[data-llacc],[data-llpair],[data-llcol],[data-llcq],[data-llch],[data-llgrp],[data-perso],[data-gift],[data-opt],[data-addopt],[data-waopt],[data-ch],[data-rm],[data-cst],[data-cset],[data-ctog],#hpClose"); if (!t || t.disabled) return;
+  const t = e.target.closest("[data-vcat],[data-vz],[data-vzs],[data-go],[data-cat],[data-prod],[data-add],[data-q],[data-step],[data-wa1],[data-hit],[data-pf],[data-sub3],[data-grp],[data-insp],[data-inspgo],[data-rmline],[data-cq],[data-pcol],[data-llst],[data-llset],[data-llmore],[data-llcord],[data-llacc],[data-llpair],[data-llcol],[data-llcq],[data-llch],[data-llgrp],[data-perso],[data-gift],[data-opt],[data-addopt],[data-waopt],[data-ch],[data-rm],[data-cst],[data-cset],[data-ctog],#hpClose"); if (!t || t.disabled) return;
   if (t.id === "hpClose") return closeHome();
+  if (t.dataset.vcat) return vzShow(t.dataset.vcat);
   if (t.dataset.vz != null) { const i = +t.dataset.vz; return i === vzI ? vzOpen(i) : vzGo(i); }
-  if (t.dataset.vzs) { const n = cEstilos().length; return vzGo((vzI + +t.dataset.vzs + n) % n); }
+  if (t.dataset.vzs) { const n = vzSlides().length; return vzGo((vzI + +t.dataset.vzs + n) % n); }
   if (t.closest("#hpMenu") && t.dataset.go && !["closemenu", "menu"].includes(t.dataset.go)) $("#hpMenu")?.remove();
   if (t.dataset.step) { const ps = live(prodsDe(shopCat)), i = ps.findIndex(p => p.id === shopProd?.id); shopProd = ps[(i + +t.dataset.step + ps.length) % ps.length]; const y = $("#hp").scrollTop; renderShop(); $("#hp").scrollTop = y; return; }
   if (t.dataset.wa1) { const p = S.data.productos.find(x => x.id === t.dataset.wa1); return openCheckout([{ nombre: p.nombre, detalle: [MARCAS[p.marca] + " · " + (p.categoria || "")], q: 1, precio: +p.precio || 0 }], p.marca); }
@@ -1815,16 +1853,17 @@ $("#hp").addEventListener("click", e => {
   if (g === "menu") return openMenu();
   if (g === "closemenu") return $("#hpMenu")?.remove();
   if (g === "vzgo") return vzOpen(vzI);
+  if (g === "vzback") return vzShow(view === "llavero" ? "llavero" : col.matchy ? "matchy" : "collar");
   if (g === "top") return $("#hp").scrollTo({ top: 0, behavior: "smooth" });
   if (g === "crea") return renderCrea();
-  if (g === "matchy") { col.matchy = true; return keepY(renderCollar); }
+  if (g === "matchy") return vzShow("matchy");
   if (g === "temporada") { routeTo("#temporada"); $("#hp").scrollTo({ top: 0 }); return; }
   if (g === "inspall") return openInspPop();
   if (g === "closeinsp") return $("#hpInsp")?.remove();
   if (g === "noInspo") { col.inspo = null; return colRefresh(); }
   if (g === "posReset") { col.pos = {}; return colRefresh(); }
-  if (g === "llavero") { ll.matchy = false; ll.marca = "doggy"; ll.step = 1; renderLlavero(); $("#hp").scrollTo({ top: 0 }); return; }
-  if (g === "collar") { col.matchy = false; col.inspo = null; shopCat = null; renderCollar(); $("#hp").scrollTo({ top: 0 }); return; }
+  if (g === "llavero") return vzShow("llavero");
+  if (g === "collar") { shopCat = null; return vzShow("collar"); }
   if (g === "creaAdd") { addToCart({ key: "crea-" + crea.sel.join("+"), nombre: "Bag charm armado", detalle: creaSummary(), precio: creaTotal(), precioTexto: money(creaTotal()) + (S.ajustes?.creaBase == null ? " + gancho" : ""), img: prodImg(creaCharms().find(c => c.id === crea.sel[0])), marca: "club" }); crea.sel = []; return renderCrea(); }
   if (g === "creaWa") return openCheckout([{ nombre: "Bag charm armado", detalle: [creaSummary(), S.ajustes?.creaBase == null ? "Gancho y cadena: por confirmar" : ""].filter(Boolean), q: 1, precio: creaTotal() }], "club");
   if (g === "llAdd") { if (ll.matchy) addToCart({ key: "col-" + Date.now(), nombre: `Matchy · collar ${cEstilo()?.nombre || ""} · ${nombreUsado() || ""}`, detalle: colOrder().map(x => x.slice(2)).join(" · "), precio: colTotal(), precioTexto: money(colTotal()), img: itemImg(cEstilo()), marca: "doggy" });
@@ -1845,7 +1884,7 @@ $("#hp").addEventListener("click", e => {
 });
 
 /* ---------- direct links for ads: #inspiracion, #collar, #llavero, #matchy, #doggy, #club, #cat/<nombre>, #p/<id> ---------- */
-const ROUTES = [["inicio", "Inicio", ""], ["temporada", "Botón de temporada 🎅", "temporada"], ["club", "Tienda Sugar Club", "club"], ["doggy", "Tienda Doggy Pops", "doggy"], ["collar", "Arma su collar", "collar"], ["llavero", "Arma tu llavero", "llavero"], ["matchy", "Matchy (collar + llavero)", "matchy"], ["inspiracion", "Inspiración (galería)", "inspiracion"]];
+const ROUTES = [["inicio", "Inicio", ""], ["temporada", "Botón de temporada 🎅", "temporada"], ["club", "Tienda Sugar Club", "club"], ["doggy", "Tienda Doggy Pops", "doggy"], ["collar", "Arma su collar", "collar"], ["llavero", "Arma tu llavero", "llavero"], ["matchy", "Matchy Duo (collar + llavero)", "matchy"], ["inspiracion", "Inspiración (galería)", "inspiracion"]];
 const catSlug = c => slug(c.nombre);
 let routed = false;
 function routeTo(h) {
@@ -1853,9 +1892,7 @@ function routeTo(h) {
   const [a, b] = h.split("/"); openHome();
   if (a === "club") { shopCat = null; renderShop("club"); }
   else if (a === "doggy") { shopCat = null; renderShop("doggy"); }
-  else if (a === "collar") { col.matchy = false; col.inspo = null; col.step = 1; renderCollar(); }
-  else if (a === "matchy") { col.matchy = true; col.inspo = null; col.step = 1; renderCollar(); }
-  else if (a === "llavero") { ll.matchy = false; ll.marca = "doggy"; ll.step = 1; renderLlavero(); }
+  else if (a === "collar" || a === "matchy" || a === "llavero") vzShow(a);
   else if (a === "temporada") { const d = promoCfg().destino || "club"; if (d.startsWith("temporada")) renderShop("club"); else return routeTo("#" + d); }
   else if (a === "inspiracion") { const c = S.data.categorias.find(c => c.galeria); if (c) { shopCat = c; renderShop(c.marca); } else { renderShop("doggy"); openInspPop(); } }
   else if (a === "cat" && b) { const c = S.data.categorias.find(c => catSlug(c) === b || c.id === b); if (c) { shopCat = c; shopProd = null; renderShop(c.marca); } else renderHero(); }
