@@ -1459,6 +1459,7 @@ const col = { step: 1, estilo: null, talla: "M", cordones: [], nombre: "", charm
 const COL_STEPS = ["Talla", "Color", "Nombre", "Cuentitas", "Pedido"];
 const cEstilos = () => live(S.data.estilos).sort((a, b) => (a.orden || 0) - (b.orden || 0));
 const cEstilo = () => cEstilos().find(e => e.id === col.estilo) || cEstilos()[0];
+const isResina = e => /resina/i.test((e?.id || "") + " " + (e?.nombre || ""));
 const kindOf = e => !e ? "letras" : (e.id === "dije" || e.maxLetras === 1) ? "dije" : /placa/i.test(e.id + " " + e.nombre) ? "placa" : "letras";
 const cTallas = () => { const t = S.ajustes?.tallas; const def = [{ id: "S", cm: "20–30 cm", ejemplos: "Chihuahua, Yorkie, gatos" }, { id: "M", cm: "30–40 cm", ejemplos: "Frenchie, Pug, Schnauzer" }, { id: "L", cm: "40–55 cm", ejemplos: "Labrador, Golden, Husky" }]; return Array.isArray(t) && t.length ? t.map(x => typeof x === "string" ? { id: x } : x) : def; };
 const cCords = () => S.data.cordones.filter(inStock).sort((a, b) => (a.orden ?? 999) - (b.orden ?? 999));
@@ -1579,10 +1580,10 @@ function colPreview() {
   const e = cEstilo(), k = kindOf(e), name = nombreUsado(), insp = col.inspo ? `<div class="inspo">${col.inspo.img ? `<img src="${esc(col.inspo.img)}" alt="">` : ""}<span>Inspirado en<br><b>${esc(col.inspo.nombre)}</b></span><button type="button" class="linkb" data-go="noInspo" aria-label="Quitar referencia">✕</button></div>` : "";
   const photo = col.step === 1 && e && itemImg(e);
   const chs = col.charms.map(id => S.data.charms.find(x => x.id === id)).filter(Boolean);
-  const pl = S.data.placas.find(x => x.id === col.placa);
+  const pl = isResina(e) ? null : S.data.placas.find(x => x.id === col.placa);
   return `${col.step < 5 ? czSum(colLines(), colTotal()) : ""}${insp}<h2>${esc(name || "Su collar")}</h2>
     ${photo ? `<img class="czph" src="${esc(photo)}" alt="${esc(e.nombre)}" style="max-width:100%;max-height:34svh;width:auto;object-fit:contain;border-radius:16px">` : ""}
-    <div class="collar2" id="collarBox">${cordSvg(k)}${collarParts(k, name, pl)}
+    <div class="collar2" id="collarBox">${cordSvg(isResina(e) ? "letras" : k)}${collarParts(k, name, pl)}
     </div>${col.charms.length || cqPieces() ? `<p class="hint" style="margin:-4px 0 0">✋ Arrastra los charms y cuentitas para moverlos${Object.keys(col.pos).length ? ` · <button type="button" class="linkb" data-go="posReset">ordenar solos</button>` : ""}</p>` : ""}`;
 }
 /* plates come in 3 kinds: transparent, silver, or a color */
@@ -1611,9 +1612,9 @@ function colPanel() {
   if (col.step === 1) return `<h3>Talla</h3><div class="opts">${cTallas().map(t => `<button type="button" class="opt2" data-cset="talla" data-v="${esc(t.id)}" aria-pressed="${t.id === col.talla}"><b>${esc(t.id)}</b>${t.cm ? `<small>${esc(t.cm)}</small>` : ""}${t.ejemplos ? `<small>${esc(t.ejemplos)}</small>` : ""}</button>`).join("")}</div>
     <p class="hint" style="text-align:left">¿No sabes su talla? Mide su cuello con un hilo y suma 2 dedos.${e?.tallaL != null ? ` Talla L de este collar: ${money(e.tallaL)}.` : ""}</p>`;
   if (col.step === 2) return `<h3>Color del collar${maxCords() > 1 ? ` · hasta ${maxCords()}` : ""}</h3>${["Liso", "Mezclado"].map(tp => { const L = cCords().filter(c => (c.tipo || "Liso") === tp); return L.length ? `<p class="hint" style="text-align:left;margin:0">${tp === "Liso" ? "Colores enteros" : "Mezclados"} · ${L.length}</p><div class="swg">${L.map(c => `<button type="button" class="swc" data-ctog="cordones" data-v="${esc(c.id)}" aria-pressed="${col.cordones.includes(c.id)}" title="${esc(c.nombre)}" aria-label="${esc(c.nombre)}" style="background:${swBg(c)}">${itemImg(c) ? `<img src="${esc(itemImg(c))}" alt="" loading="lazy" style="object-position:${posOf(c)}">` : ""}</button>`).join("")}</div>` : (tp === "Mezclado" ? `<p class="hint" style="text-align:left;margin:0">Mezclados · pronto</p>` : ""); }).join("")}
-    <p class="hint" style="text-align:left">Elegiste: <b>${esc(col.cordones.map(id => S.data.cordones.find(c => c.id === id)?.nombre).filter(Boolean).join(" + ") || "—")}</b></p>${k === "placa" ? placaPicker() : ""}`;
+    <p class="hint" style="text-align:left">Elegiste: <b>${esc(col.cordones.map(id => S.data.cordones.find(c => c.id === id)?.nombre).filter(Boolean).join(" + ") || "—")}</b></p>${k === "placa" && !isResina(e) ? placaPicker() : ""}`;
   if (col.step === 3) return `<h3>${k === "dije" ? "Su inicial" : "Nombre de tu peludito"}</h3><input class="inpt" id="colName" maxlength="${k === "dije" ? 1 : e?.maxLetras || 10}" autocomplete="off" value="${esc(col.nombre)}" aria-label="Nombre">
-    <p class="hint" style="text-align:left">${k === "letras" && e?.porLetra ? `Cada letra suma ${money(e.porLetra)}. Hasta ${e.maxLetras || 10} letras.` : k === "placa" ? "Va grabado en la placa." : "El dije lleva una letra."}</p>
+    <p class="hint" style="text-align:left">${k === "letras" && e?.porLetra ? `Cada letra suma ${money(e.porLetra)}. Hasta ${e.maxLetras || 10} letras.` : k === "placa" ? (isResina(e) ? "Va en letras de resina sobre la placa. Los colores los tomamos de los que elijas abajo." : "Va grabado en la placa.") : "El dije lleva una letra."}</p>
     <h3>Colores que te gustan · hasta 3</h3><p class="hint" style="text-align:left;margin:0">Para las letras y cuentitas. Hacemos lo más parecido con lo que tenemos.</p>
     <div class="palg">${PALETA.map(([n, v]) => `<button type="button" class="palc" data-pcol="${esc(n)}" aria-pressed="${col.colores.includes(n)}"><i style="background:${v}"></i>${esc(n)}</button>`).join("")}</div>`;
   if (col.step === 4) {
@@ -1648,7 +1649,7 @@ function colFaltan() {
 function colOrder() {
   const e = cEstilo(), k = kindOf(e), pl = S.data.placas.find(x => x.id === col.placa);
   return [`• Tipo: ${e?.nombre || "—"}`, `• Talla: ${col.talla}`, `• Cuerda: ${col.cordones.map(id => S.data.cordones.find(c => c.id === id)?.nombre).filter(Boolean).join(" + ") || "—"}`,
-    `• ${k === "dije" ? "Inicial" : "Nombre"}: ${nombreUsado() || "—"}`, k === "placa" && pl ? `• Placa: ${pl.nombre}` : null,
+    `• ${k === "dije" ? "Inicial" : "Nombre"}: ${nombreUsado() || "—"}`, k === "placa" && pl && !isResina(e) ? `• Placa: ${pl.nombre}` : null,
     `• Colores para letras y cuentitas: ${col.colores.join(", ") || "que combinen con el collar"}`, `• Cuentitas: ${cqList().map(({ c, n }) => `${c.nombre} × ${n * 2}`).join(", ") || "ninguna"}`, `• Colgantes: ${col.charms.map(id => S.data.charms.find(c => c.id === id)?.nombre).filter(Boolean).join(", ") || "ninguno"}`, col.inspo ? `• Inspirado en: ${col.inspo.nombre}` : null, regaloSel() ? `• 🎁 Regalo de promo: ${regaloSel().nombre} ($0)` : null].filter(Boolean);
 }
 /* ---------- “Arma tu llavero”: 1 hilo doblado → 2 tiras colgando, cada una se puede personalizar ---------- */
